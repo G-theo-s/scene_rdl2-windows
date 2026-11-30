@@ -89,7 +89,8 @@ namespace math {
 */
 // Intel: end *****
 
-#if !defined(__WIN32__) || defined(__clang__) // clang-cl: MoonRay's float overloads are needed (Intel's skip was for MSVC)
+// clang-cl needs MoonRay's float overloads; only MSVC itself provides them
+#if !defined(__WIN32__) || defined(__clang__)
 // MoonRay: added exp2(), log2() and sincos()
   __forceinline float abs  ( const float x ) { return ::fabsf(x); }
   __forceinline float acos ( const float x ) { return dw_acos (x); }

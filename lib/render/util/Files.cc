@@ -304,6 +304,8 @@ createDirectories(const std::string& path)
     while ((pos = path.find_first_of("/\\", pos + 1)) != std::string::npos) {
         std::string dir = path.substr(0, pos);
         #if defined(_WIN32)
+            // "C:" is a drive (the current folder on it), not a folder to create
+            if (dir.size() == 2 && dir[1] == ':') continue;
             if (_mkdir(dir.c_str()) != 0 && errno != EEXIST) {
         #else
             if (mkdir(dir.c_str(), 0777) != 0 && errno != EEXIST) {

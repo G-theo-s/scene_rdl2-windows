@@ -282,7 +282,8 @@ public:
     static RDL2_DATA_API AttributeKey<String> sCheckpointPostScript; // Post checkpoint lua script name
     static RDL2_DATA_API AttributeKey<Int>    sCheckpointTotalFiles; // for quality based checkpoint mode
     static RDL2_DATA_API AttributeKey<Int>    sCheckpointMaxBgCache; // for sCheckpointBgWrite = true
-    static RDL2_DATA_API AttributeKey<Float>  sCheckpointMaxSnapshotOverhead; // max threshold fraction of snapshot overhead
+    // max threshold fraction of snapshot overhead
+    static RDL2_DATA_API AttributeKey<Float>  sCheckpointMaxSnapshotOverhead;
     static RDL2_DATA_API AttributeKey<Float>  sCheckpointSnapshotInterval; // Unit is minute
 
     //

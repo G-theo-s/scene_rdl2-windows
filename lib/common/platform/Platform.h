@@ -131,7 +131,7 @@
 //#define __LOG_TASKS__
 #endif
 
-#if defined(_MSC_VER) && !defined(__INTEL_COMPILER)
+#if defined(_MSC_VER) && !defined(__INTEL_COMPILER) && !defined(__clang__) // clang-cl defines them itself
 #define __SSE__
 #define __SSE2__
 #endif
@@ -549,7 +549,7 @@ namespace util {
       void* memptr = nullptr;
 #if defined(_WIN32)
       memptr = _aligned_malloc(size ? size : 1, align);
-      MNRY_ASSERT(memptr != nullptr, "Insufficient memory");
+      MNRY_ASSERT(memptr, "Insufficient memory");
 #else
 #if defined(DEBUG)
       const int error =

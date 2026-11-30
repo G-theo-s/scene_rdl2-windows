@@ -16,19 +16,29 @@
 #include <sys/socket.h>         // ::socket()
 #include <unistd.h>             // ::read()
 
+namespace {
+
 #if defined(_WIN32)
 // Winsock sockets are not file descriptors: use recv/send/closesocket, and report
 // WSAEWOULDBLOCK as EAGAIN so the non-blocking logic below is unchanged.
-#define TLSVR_SOCK_READ(s, b, n) ::recv((SOCKET)(s), (char*)(b), (int)(n), 0)
-#define TLSVR_SOCK_WRITE(s, b, n) ::send((SOCKET)(s), (const char*)(b), (int)(n), 0)
-#define TLSVR_SOCK_CLOSE(s) ::closesocket((SOCKET)(s))
-#define TLSVR_ERRNO ((::WSAGetLastError() == WSAEWOULDBLOCK) ? EAGAIN : errno)
+long long sockRead(int sock, void* buff, size_t size)
+{
+    return ::recv(static_cast<SOCKET>(sock), static_cast<char*>(buff), static_cast<int>(size), 0);
+}
+long long sockWrite(int sock, const void* buff, size_t size)
+{
+    return ::send(static_cast<SOCKET>(sock), static_cast<const char*>(buff), static_cast<int>(size), 0);
+}
+void sockClose(int sock) { ::closesocket(static_cast<SOCKET>(sock)); }
+int sockErrno() { return (::WSAGetLastError() == WSAEWOULDBLOCK) ? EAGAIN : errno; }
 #else
-#define TLSVR_SOCK_READ(s, b, n) ::read(s, b, n)
-#define TLSVR_SOCK_WRITE(s, b, n) ::write(s, b, n)
-#define TLSVR_SOCK_CLOSE(s) ::close(s)
-#define TLSVR_ERRNO errno
+long long sockRead(int sock, void* buff, size_t size) { return ::read(sock, buff, size); }
+long long sockWrite(int sock, const void* buff, size_t size) { return ::write(sock, buff, size); }
+void sockClose(int sock) { ::close(sock); }
+int sockErrno() { return errno; }
 #endif
+
+} // namespace
 
 namespace scene_rdl2 {
 namespace grid_util {
@@ -124,7 +134,7 @@ TlSvr::recv(std::string &recvStr,
 
     char c;
     while (1) {
-        int rSize = static_cast<int>(TLSVR_SOCK_READ(mSock, &c, 1)); // read 1byte
+        int rSize = static_cast<int>(sockRead(mSock, &c, 1)); // read 1byte
 
         if (rSize == 0) {
             if (mRecvSize == 0) {
@@ -158,7 +168,7 @@ TlSvr::recv(std::string &recvStr,
 
         } else {
             if (rSize < 0) {
-                if (TLSVR_ERRNO == EAGAIN) {
+                if (sockErrno() == EAGAIN) {
                     return 0;  // empty : try again
 
                 } else if (errno == EBADF) {
@@ -208,11 +218,11 @@ TlSvr::send(const std::string &sendStr,
     const char* cPtr = sendStr.c_str();
     int size = (int)sendStr.size();
     while (1) {
-        int wSize = static_cast<int>(TLSVR_SOCK_WRITE(mSock, cPtr, size));
+        int wSize = static_cast<int>(sockWrite(mSock, cPtr, size));
         if (wSize == 0) {
             continue;           // retry 
         } else if (wSize < 0) {
-            if (TLSVR_ERRNO == EAGAIN) continue;       // retry
+            if (sockErrno() == EAGAIN) continue;       // retry
             if (errno == EINTR) continue;        // retry
             if (errno == EPIPE) { // Broken pipe
                 connectionClosed(infoMsgCallBack); // Probably other side of connection may be closed.
@@ -240,12 +250,12 @@ void
 TlSvr::close()
 {
     if (mSock != -1) {
-        TLSVR_SOCK_CLOSE(mSock);
+        sockClose(mSock);
         mSock = -1;
     }
 
     if (mBaseSock != -1) {
-        TLSVR_SOCK_CLOSE(mBaseSock);
+        sockClose(mBaseSock);
         mBaseSock = -1;
     }
 
@@ -284,7 +294,7 @@ TlSvr::setupServerPort(INFOMSG_CALLBACK infoMsgCallBack,
 
         // compute mSock
         if (!acceptSocket(infoMsgCallBack, errMsgCallBack)) {
-            TLSVR_SOCK_CLOSE(mBaseSock);
+            sockClose(mBaseSock);
             mBaseSock = -1;
             return false;
         }
@@ -329,7 +339,7 @@ TlSvr::socketBindAndListen(INFOMSG_CALLBACK infoMsgCallBack,
     int status = 1;
     (void)setsockopt(mBaseSock, SOL_SOCKET, SO_REUSEADDR, (char *)&status, sizeof(status));
     if (status == -1) {
-        TLSVR_SOCK_CLOSE(mBaseSock);
+        sockClose(mBaseSock);
         mBaseSock = -1;
         if (errMsgCallBack) {
             errMsgCallBack(str_util::stringCat(msgHead, " set socket option failed. (SO_REUSEADDR)"));
@@ -350,7 +360,7 @@ TlSvr::socketBindAndListen(INFOMSG_CALLBACK infoMsgCallBack,
     // bind the socket to the port number
     //
     if (::bind(mBaseSock, (struct sockaddr*)&in, sizeof(in)) < 0) {
-        TLSVR_SOCK_CLOSE(mBaseSock);
+        sockClose(mBaseSock);
         if (errMsgCallBack) {
             errMsgCallBack(str_util::stringCat(msgHead,
                                                " ::bind() socket failed. port:",
@@ -371,7 +381,7 @@ TlSvr::socketBindAndListen(INFOMSG_CALLBACK infoMsgCallBack,
         //
         socklen_t inLen = sizeof(in);
         if (::getsockname(mBaseSock, (sockaddr*)&in, &inLen) != 0) {
-            TLSVR_SOCK_CLOSE(mBaseSock);
+            sockClose(mBaseSock);
             mBaseSock = -1;
             if (errMsgCallBack) {
                 errMsgCallBack(str_util::stringCat(msgHead, " ::getsockname() failed"));
@@ -389,7 +399,7 @@ TlSvr::socketBindAndListen(INFOMSG_CALLBACK infoMsgCallBack,
     // do listen
     //
     if (::listen(mBaseSock, 5) < 0) {
-        TLSVR_SOCK_CLOSE(mBaseSock);
+        sockClose(mBaseSock);
         mBaseSock = -1;
         if (errMsgCallBack) {
             errMsgCallBack(str_util::stringCat(msgHead,
@@ -413,7 +423,7 @@ TlSvr::acceptSocket(INFOMSG_CALLBACK infoMsgCallBack, ERRMSG_CALLBACK errMsgCall
     socklen_t addrlen = sizeof(in2);
 
     if ((mSock = ::accept(mBaseSock, (struct sockaddr *)&in2, &addrlen)) == -1) {
-        int errNum = TLSVR_ERRNO;
+        int errNum = sockErrno();
         if (errNum == EAGAIN) { // Resource temporarily unavailable => retry later
             return true;
         } else {
@@ -474,7 +484,7 @@ TlSvr::acceptSocket(INFOMSG_CALLBACK infoMsgCallBack, ERRMSG_CALLBACK errMsgCall
     //
     // close base socket in order to refuse other connection.
     //
-    TLSVR_SOCK_CLOSE(mBaseSock);
+    sockClose(mBaseSock);
     mBaseSock = -1;
 
     return true;
@@ -483,7 +493,7 @@ TlSvr::acceptSocket(INFOMSG_CALLBACK infoMsgCallBack, ERRMSG_CALLBACK errMsgCall
 void
 TlSvr::connectionClosed(INFOMSG_CALLBACK infoMsgCallBack)
 {
-    TLSVR_SOCK_CLOSE(mSock);
+    sockClose(mSock);
     mSock = -1;
     mConnectionReady = false;
 
