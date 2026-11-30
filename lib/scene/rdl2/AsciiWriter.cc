@@ -79,7 +79,23 @@ doubleToString(Double d)
 std::string
 stringToString(String s)
 {
-    return util::buildString('"', s, '"');
+    // a Lua string literal: escape what Lua would read as an escape or as the end of the string
+    // (Windows paths are full of backslashes)
+    std::string out;
+    out.reserve(s.size() + 2);
+    out += '"';
+    for (const char c : s) {
+        switch (c) {
+        case '\\': out += "\\\\"; break;
+        case '"':  out += "\\\""; break;
+        case '\n': out += "\\n";  break;
+        case '\r': out += "\\r";  break;
+        case '\t': out += "\\t";  break;
+        default:   out += c;      break;
+        }
+    }
+    out += '"';
+    return out;
 }
 
 std::string

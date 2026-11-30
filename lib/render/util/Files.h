@@ -120,7 +120,13 @@ void copyFile(const std::string& src, const std::string& dst);
  */
 inline bool isAbsolute(const std::string& filePath)
 {
+#if defined(_WIN32)
+    // also a drive path (C:\... / C:/...) or a UNC/rooted path (\\server\..., \...)
+    return !filePath.empty() && (filePath[0] == '/' || filePath[0] == '\\' ||
+           (filePath.size() > 2 && filePath[1] == ':' && (filePath[2] == '/' || filePath[2] == '\\')));
+#else
     return !filePath.empty() && filePath[0] == '/';
+#endif
 }
 
 /**

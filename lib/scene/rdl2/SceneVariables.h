@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 // Include this before any other includes!
 #include <scene_rdl2/common/platform/Platform.h>
@@ -132,257 +133,257 @@ public:
     // Frame
     //
 
-    static AttributeKey<Float> sMinFrameKey;
-    static AttributeKey<Float> sMaxFrameKey;
-    static AttributeKey<Float> sFrameKey;
+    static RDL2_DATA_API AttributeKey<Float> sMinFrameKey;
+    static RDL2_DATA_API AttributeKey<Float> sMaxFrameKey;
+    static RDL2_DATA_API AttributeKey<Float> sFrameKey;
 
     //
     // Camera and Layer
     //
 
     // The primary RDL camera object we're rendering from.
-    static AttributeKey<SceneObject*> sCamera;
+    static RDL2_DATA_API AttributeKey<SceneObject*> sCamera;
     // Dicing RDL camera
-    static AttributeKey<SceneObject*> sDicingCamera;
+    static RDL2_DATA_API AttributeKey<SceneObject*> sDicingCamera;
     // The active RDL layer object we're rendering from.
-    static AttributeKey<SceneObject*> sLayer;
+    static RDL2_DATA_API AttributeKey<SceneObject*> sLayer;
 
     //
     // Exr Header Attributes
     //
 
-    static AttributeKey<SceneObject*> sAttrExrHeaderAttributes;
+    static RDL2_DATA_API AttributeKey<SceneObject*> sAttrExrHeaderAttributes;
 
     //
     // Image Size
     //
 
     // Canonical frame width (BEFORE applying the resolution divisor or viewport), in pixels.
-    static AttributeKey<Int> sImageWidth;
+    static RDL2_DATA_API AttributeKey<Int> sImageWidth;
     // Canonical frame height (BEFORE applying the resolution divisor or viewport), in pixels.
-    static AttributeKey<Int> sImageHeight;
+    static RDL2_DATA_API AttributeKey<Int> sImageHeight;
     // The resolution divisor.
-    static AttributeKey<Float> sResKey;
+    static RDL2_DATA_API AttributeKey<Float> sResKey;
 
     // Refer to the rdl2_print info for the definitions of aperture_window and region_window.
-    static AttributeKey<IntVector> sApertureWindow;
-    static AttributeKey<IntVector> sRegionWindow;
+    static RDL2_DATA_API AttributeKey<IntVector> sApertureWindow;
+    static RDL2_DATA_API AttributeKey<IntVector> sRegionWindow;
 
     // The sub-viewport. We don't render pixels outside of this viewport - they are left black.
-    static AttributeKey<IntVector> sSubViewport;
+    static RDL2_DATA_API AttributeKey<IntVector> sSubViewport;
 
     //
     // Motion and Scale
     //
 
-    static AttributeKey<FloatVector> sMotionSteps;
-    static AttributeKey<Bool> sSlerpXforms;
-    static AttributeKey<Float> sFpsKey;
-    static AttributeKey<Float> sSceneScaleKey;
+    static RDL2_DATA_API AttributeKey<FloatVector> sMotionSteps;
+    static RDL2_DATA_API AttributeKey<Bool> sSlerpXforms;
+    static RDL2_DATA_API AttributeKey<Float> sFpsKey;
+    static RDL2_DATA_API AttributeKey<Float> sSceneScaleKey;
 
     //
     // Sampling
     //
 
-    static AttributeKey<Int> sSamplingMode;
-    static AttributeKey<Int> sMinAdaptiveSamples;
-    static AttributeKey<Int> sMaxAdaptiveSamples;
-    static AttributeKey<Float> sTargetAdaptiveError;
+    static RDL2_DATA_API AttributeKey<Int> sSamplingMode;
+    static RDL2_DATA_API AttributeKey<Int> sMinAdaptiveSamples;
+    static RDL2_DATA_API AttributeKey<Int> sMaxAdaptiveSamples;
+    static RDL2_DATA_API AttributeKey<Float> sTargetAdaptiveError;
 
-    static AttributeKey<Int> sLightSamplingMode;
-    static AttributeKey<Float> sLightSamplingQuality;
+    static RDL2_DATA_API AttributeKey<Int> sLightSamplingMode;
+    static RDL2_DATA_API AttributeKey<Float> sLightSamplingQuality;
 
-    static AttributeKey<Int> sPixelSamplesSqrt;     // Traditional non-adaptive sampling sample count.
-    static AttributeKey<Int> sLightSamplesSqrt;
-    static AttributeKey<Int> sBsdfSamplesSqrt;
-    static AttributeKey<Int> sBssrdfSamplesSqrt;
-    static AttributeKey<Int> sMaxDepth;
-    static AttributeKey<Int> sMaxDiffuseDepth;
-    static AttributeKey<Int> sMaxGlossyDepth;
-    static AttributeKey<Int> sMaxMirrorDepth;
-    static AttributeKey<Int> sMaxVolumeDepth;
-    static AttributeKey<Int> sMaxPresenceDepth;
+    static RDL2_DATA_API AttributeKey<Int> sPixelSamplesSqrt;     // Traditional non-adaptive sampling sample count.
+    static RDL2_DATA_API AttributeKey<Int> sLightSamplesSqrt;
+    static RDL2_DATA_API AttributeKey<Int> sBsdfSamplesSqrt;
+    static RDL2_DATA_API AttributeKey<Int> sBssrdfSamplesSqrt;
+    static RDL2_DATA_API AttributeKey<Int> sMaxDepth;
+    static RDL2_DATA_API AttributeKey<Int> sMaxDiffuseDepth;
+    static RDL2_DATA_API AttributeKey<Int> sMaxGlossyDepth;
+    static RDL2_DATA_API AttributeKey<Int> sMaxMirrorDepth;
+    static RDL2_DATA_API AttributeKey<Int> sMaxVolumeDepth;
+    static RDL2_DATA_API AttributeKey<Int> sMaxPresenceDepth;
     // Note: hair material has glossy lobes. So the max depth
     // for hair materials is actually max(sMaxGlossyDepth, sMaxHairDepth)
-    static AttributeKey<Int> sMaxHairDepth;
-    static AttributeKey<Bool> sDisableOptimizedHairSampling;
+    static RDL2_DATA_API AttributeKey<Int> sMaxHairDepth;
+    static RDL2_DATA_API AttributeKey<Bool> sDisableOptimizedHairSampling;
 
     // The following is a control for max subsurface evaluations
     // after which it switches to a diffuse approximation
-    static AttributeKey<Int> sMaxSubsurfacePerPath;
+    static RDL2_DATA_API AttributeKey<Int> sMaxSubsurfacePerPath;
 
-    static AttributeKey<Float> sTransparencyThreshold;
-    static AttributeKey<Float> sPresenceThreshold;
-    static AttributeKey<Float> sPresenceQuality;
-    static AttributeKey<Float> sRussianRouletteThreshold;
-    static AttributeKey<Bool> sLockFrameNoise;
-    static AttributeKey<Float> sVolumeQuality;
-    static AttributeKey<Float> sVolumeShadowQuality;
-    static AttributeKey<Int> sVolumeIlluminationSamples;
-    static AttributeKey<Float> sVolumeOpacityThreshold;
-    static AttributeKey<Int> sVolumeOverlapMode;
-    static AttributeKey<Int>  sVolumeIndirectSamples;
+    static RDL2_DATA_API AttributeKey<Float> sTransparencyThreshold;
+    static RDL2_DATA_API AttributeKey<Float> sPresenceThreshold;
+    static RDL2_DATA_API AttributeKey<Float> sPresenceQuality;
+    static RDL2_DATA_API AttributeKey<Float> sRussianRouletteThreshold;
+    static RDL2_DATA_API AttributeKey<Bool> sLockFrameNoise;
+    static RDL2_DATA_API AttributeKey<Float> sVolumeQuality;
+    static RDL2_DATA_API AttributeKey<Float> sVolumeShadowQuality;
+    static RDL2_DATA_API AttributeKey<Int> sVolumeIlluminationSamples;
+    static RDL2_DATA_API AttributeKey<Float> sVolumeOpacityThreshold;
+    static RDL2_DATA_API AttributeKey<Int> sVolumeOverlapMode;
+    static RDL2_DATA_API AttributeKey<Int>  sVolumeIndirectSamples;
 
     //
     // Volume Multiple Scattering coefficient
     //
-    static AttributeKey<Float> sVolumeAttenuationFactor;
-    static AttributeKey<Float> sVolumeContributionFactor;
-    static AttributeKey<Float> sVolumePhaseAttenuationFactor;
+    static RDL2_DATA_API AttributeKey<Float> sVolumeAttenuationFactor;
+    static RDL2_DATA_API AttributeKey<Float> sVolumeContributionFactor;
+    static RDL2_DATA_API AttributeKey<Float> sVolumePhaseAttenuationFactor;
 
     //
     // Fireflies removal
     //
 
-    static AttributeKey<Float> sSampleClampingValue;
-    static AttributeKey<Int> sSampleClampingDepth;
-    static AttributeKey<Float> sRoughnessClampingFactor;
+    static RDL2_DATA_API AttributeKey<Float> sSampleClampingValue;
+    static RDL2_DATA_API AttributeKey<Int> sSampleClampingDepth;
+    static RDL2_DATA_API AttributeKey<Float> sRoughnessClampingFactor;
 
     //
     // Filtering
     //
 
-    static AttributeKey<Float> sTextureBlur;
-    static AttributeKey<Float> sPixelFilterWidth;
-    static AttributeKey<Int> sPixelFilterType;
+    static RDL2_DATA_API AttributeKey<Float> sTextureBlur;
+    static RDL2_DATA_API AttributeKey<Float> sPixelFilterWidth;
+    static RDL2_DATA_API AttributeKey<Int> sPixelFilterType;
 
     //
     // Deep file output
     //
 
-    static AttributeKey<Int> sDeepFormat;
-    static AttributeKey<Float> sDeepCurvatureTolerance;
-    static AttributeKey<Float> sDeepZTolerance;
-    static AttributeKey<Int> sDeepVolCompressionRes;
-    static AttributeKey<StringVector> sDeepIDAttributeNames;
+    static RDL2_DATA_API AttributeKey<Int> sDeepFormat;
+    static RDL2_DATA_API AttributeKey<Float> sDeepCurvatureTolerance;
+    static RDL2_DATA_API AttributeKey<Float> sDeepZTolerance;
+    static RDL2_DATA_API AttributeKey<Int> sDeepVolCompressionRes;
+    static RDL2_DATA_API AttributeKey<StringVector> sDeepIDAttributeNames;
 
-    static AttributeKey<String> sCryptoUVAttributeName;
+    static RDL2_DATA_API AttributeKey<String> sCryptoUVAttributeName;
 
     //
     // Caching
     //
 
-    static AttributeKey<Int> sTextureCacheSizeMb;
-    static AttributeKey<Int> sTextureFileHandleCount;
-    static AttributeKey<Bool> sFastGeomUpdate;
+    static RDL2_DATA_API AttributeKey<Int> sTextureCacheSizeMb;
+    static RDL2_DATA_API AttributeKey<Int> sTextureFileHandleCount;
+    static RDL2_DATA_API AttributeKey<Bool> sFastGeomUpdate;
 
     //
     // Checkpoint render
     //
-    static AttributeKey<Bool>   sCheckpointActive; // The toggle for checkpoint render
-    static AttributeKey<Float>  sCheckpointInterval; // Unit is minute
-    static AttributeKey<Int>    sCheckpointQualitySteps;
-    static AttributeKey<Float>  sCheckpointTimeCap; // Unit is minute
-    static AttributeKey<Int>    sCheckpointSampleCap;
-    static AttributeKey<Bool>   sCheckpointOverwrite;
-    static AttributeKey<Int>    sCheckpointMode;
-    static AttributeKey<Int>    sCheckpointStartSPP; // Samples per pixel
-    static AttributeKey<Bool>   sCheckpointBgWrite;
-    static AttributeKey<String> sCheckpointPostScript; // Post checkpoint lua script name
-    static AttributeKey<Int>    sCheckpointTotalFiles; // for quality based checkpoint mode
-    static AttributeKey<Int>    sCheckpointMaxBgCache; // for sCheckpointBgWrite = true
-    static AttributeKey<Float>  sCheckpointMaxSnapshotOverhead; // max threshold fraction of snapshot overhead
-    static AttributeKey<Float>  sCheckpointSnapshotInterval; // Unit is minute
+    static RDL2_DATA_API AttributeKey<Bool>   sCheckpointActive; // The toggle for checkpoint render
+    static RDL2_DATA_API AttributeKey<Float>  sCheckpointInterval; // Unit is minute
+    static RDL2_DATA_API AttributeKey<Int>    sCheckpointQualitySteps;
+    static RDL2_DATA_API AttributeKey<Float>  sCheckpointTimeCap; // Unit is minute
+    static RDL2_DATA_API AttributeKey<Int>    sCheckpointSampleCap;
+    static RDL2_DATA_API AttributeKey<Bool>   sCheckpointOverwrite;
+    static RDL2_DATA_API AttributeKey<Int>    sCheckpointMode;
+    static RDL2_DATA_API AttributeKey<Int>    sCheckpointStartSPP; // Samples per pixel
+    static RDL2_DATA_API AttributeKey<Bool>   sCheckpointBgWrite;
+    static RDL2_DATA_API AttributeKey<String> sCheckpointPostScript; // Post checkpoint lua script name
+    static RDL2_DATA_API AttributeKey<Int>    sCheckpointTotalFiles; // for quality based checkpoint mode
+    static RDL2_DATA_API AttributeKey<Int>    sCheckpointMaxBgCache; // for sCheckpointBgWrite = true
+    static RDL2_DATA_API AttributeKey<Float>  sCheckpointMaxSnapshotOverhead; // max threshold fraction of snapshot overhead
+    static RDL2_DATA_API AttributeKey<Float>  sCheckpointSnapshotInterval; // Unit is minute
 
     //
     // Resume render
     //
-    static AttributeKey<Bool>   sResumableOutput;
-    static AttributeKey<Bool>   sResumeRender;
-    static AttributeKey<String> sOnResumeScript; // on resume lua script name
+    static RDL2_DATA_API AttributeKey<Bool>   sResumableOutput;
+    static RDL2_DATA_API AttributeKey<Bool>   sResumeRender;
+    static RDL2_DATA_API AttributeKey<String> sOnResumeScript; // on resume lua script name
 
     //
     // Global overriding toggles
     //
 
     // The toggle for camera motion blur
-    static AttributeKey<Bool> sEnableMotionBlur;
+    static RDL2_DATA_API AttributeKey<Bool> sEnableMotionBlur;
     // The toggle for camera depth of field
-    static AttributeKey<Bool> sEnableDof;
+    static RDL2_DATA_API AttributeKey<Bool> sEnableDof;
     // The toggle for limiting the max subdivision
-    static AttributeKey<Bool> sEnableMaxGeomResolution;
+    static RDL2_DATA_API AttributeKey<Bool> sEnableMaxGeomResolution;
     // Max subdivision limit
-    static AttributeKey<Int> sMaxGeomResolution;
+    static RDL2_DATA_API AttributeKey<Int> sMaxGeomResolution;
     // The toggle for displacement map
-    static AttributeKey<Bool> sEnableDisplacement;
+    static RDL2_DATA_API AttributeKey<Bool> sEnableDisplacement;
     // The toggle for subsurface scattering
-    static AttributeKey<Bool> sEnableSSS;
+    static RDL2_DATA_API AttributeKey<Bool> sEnableSSS;
     // The toggle for shadow
-    static AttributeKey<Bool> sEnableShadowing;
-    static AttributeKey<Bool> sEnablePresenceShadows;
-    static AttributeKey<Bool> sLightsVisibleInCameraKey;
-    static AttributeKey<Bool> sPropagateVisibilityBounceType;
-    static AttributeKey<Int>  sShadowTerminatorFix;
+    static RDL2_DATA_API AttributeKey<Bool> sEnableShadowing;
+    static RDL2_DATA_API AttributeKey<Bool> sEnablePresenceShadows;
+    static RDL2_DATA_API AttributeKey<Bool> sLightsVisibleInCameraKey;
+    static RDL2_DATA_API AttributeKey<Bool> sPropagateVisibilityBounceType;
+    static RDL2_DATA_API AttributeKey<Int>  sShadowTerminatorFix;
 
     //
     // Driver
     //
 
     // The machine ID. Machine IDs must be >= 0 and < numMachines.
-    static AttributeKey<Int> sMachineId;
+    static RDL2_DATA_API AttributeKey<Int> sMachineId;
 
     // The number of machines in the cluster. If not rendering in a cluster, this is 1.
-    static AttributeKey<Int> sNumMachines;
+    static RDL2_DATA_API AttributeKey<Int> sNumMachines;
 
     // Task distribution type for multi-machine context.
-    static AttributeKey<Int> sTaskDistributionType;
+    static RDL2_DATA_API AttributeKey<Int> sTaskDistributionType;
 
     // Batch/Realime mode tile scheduling pattern.
-    static AttributeKey<Int> sBatchTileOrder;
+    static RDL2_DATA_API AttributeKey<Int> sBatchTileOrder;
 
     // Progressive mode tile scheduling pattern.
-    static AttributeKey<Int> sProgressiveTileOrder;
+    static RDL2_DATA_API AttributeKey<Int> sProgressiveTileOrder;
 
     // Checkpoint mode tile scheduling pattern.
-    static AttributeKey<Int> sCheckpointTileOrder;
+    static RDL2_DATA_API AttributeKey<Int> sCheckpointTileOrder;
 
     // The output image file path.
-    static AttributeKey<String> sOutputFile;
+    static RDL2_DATA_API AttributeKey<String> sOutputFile;
 
     // Temporary directory
-    static AttributeKey<String> sTemporaryDirectory;
+    static RDL2_DATA_API AttributeKey<String> sTemporaryDirectory;
 
     // The aov to use as the primary output
-    static AttributeKey<SceneObject*> sPrimaryAov;
+    static RDL2_DATA_API AttributeKey<SceneObject*> sPrimaryAov;
 
     // File output logic
-    static AttributeKey<Bool> sTwoStageOutput;
+    static RDL2_DATA_API AttributeKey<Bool> sTwoStageOutput;
 
     //
     // Logging
     //
 
-    static AttributeKey<Bool> sDebugKey;
-    static AttributeKey<Bool> sInfoKey;
-    static AttributeKey<Rgb> sFatalColor;
-    static AttributeKey<Bool> sFatalBool;
-    static AttributeKey<Int> sFatalInt;
-    static AttributeKey<Vec4f> sFatalVec4f;
-    static AttributeKey<Rgba> sFatalRgba;
-    static AttributeKey<Mat3f> sFatalMat3f;
-    static AttributeKey<Mat4f> sFatalMat4f;
-    static AttributeKey<Vec3f> sFatalNormal;
+    static RDL2_DATA_API AttributeKey<Bool> sDebugKey;
+    static RDL2_DATA_API AttributeKey<Bool> sInfoKey;
+    static RDL2_DATA_API AttributeKey<Rgb> sFatalColor;
+    static RDL2_DATA_API AttributeKey<Bool> sFatalBool;
+    static RDL2_DATA_API AttributeKey<Int> sFatalInt;
+    static RDL2_DATA_API AttributeKey<Vec4f> sFatalVec4f;
+    static RDL2_DATA_API AttributeKey<Rgba> sFatalRgba;
+    static RDL2_DATA_API AttributeKey<Mat3f> sFatalMat3f;
+    static RDL2_DATA_API AttributeKey<Mat4f> sFatalMat4f;
+    static RDL2_DATA_API AttributeKey<Vec3f> sFatalNormal;
     // The statsfile file path.
-    static AttributeKey<String> sStatsFile;
+    static RDL2_DATA_API AttributeKey<String> sStatsFile;
 
     // Athena Data Collection
-    static AttributeKey<Bool> sAthenaDebug;
+    static RDL2_DATA_API AttributeKey<Bool> sAthenaDebug;
 
     //
     // Debug
     //
 
     // The pixel to debug, expressed in rezed / frame-viewport coordinates.
-    static AttributeKey<IntVector> sDebugPixel;
+    static RDL2_DATA_API AttributeKey<IntVector> sDebugPixel;
 
     // Debug console
-    static AttributeKey<Int> sDebugConsole;
+    static RDL2_DATA_API AttributeKey<Int> sDebugConsole;
 
     // Geometry validation
-    static AttributeKey<Bool> sValidateGeometry;
+    static RDL2_DATA_API AttributeKey<Bool> sValidateGeometry;
 
     // capture multiple layers of presence for cryptomatte
-    static AttributeKey<Bool> sCryptomatteMultiPresence;
+    static RDL2_DATA_API AttributeKey<Bool> sCryptomatteMultiPresence;
 };
 
 } // namespace rdl2

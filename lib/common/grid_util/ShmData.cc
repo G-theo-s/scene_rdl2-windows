@@ -44,7 +44,7 @@ strToUInt(const std::string& str, unsigned& ui)
     return true;
 }
 
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
 
 std::vector<std::string>
 splitString(const std::string& line)

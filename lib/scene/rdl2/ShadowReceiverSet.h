@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 #include "GeometrySet.h"
 
@@ -61,7 +62,7 @@ public:
 
     bool haveGeometriesChanged() const { return hasChanged(sGeometriesKey); }
 
-    static AttributeKey<Bool> sComplementKey;
+    static RDL2_DATA_API AttributeKey<Bool> sComplementKey;
 };
 
 template <>

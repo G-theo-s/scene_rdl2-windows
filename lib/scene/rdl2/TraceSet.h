@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 // Include this before any other includes!
 #include <scene_rdl2/common/platform/Platform.h>
@@ -153,8 +154,8 @@ public:
 
 protected:
     friend AsciiWriter;
-    static AttributeKey<SceneObjectIndexable> sGeometriesKey;
-    static AttributeKey<StringVector> sPartsKey;
+    static RDL2_DATA_API AttributeKey<SceneObjectIndexable> sGeometriesKey;
+    static RDL2_DATA_API AttributeKey<StringVector> sPartsKey;
 };
 
 template <>

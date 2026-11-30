@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 #include "AttributeKey.h"
 #include "Node.h"
@@ -53,7 +54,7 @@ public:
     }
 
     // Attributes common to all Displacement objects
-    static AttributeKey<Float> sBoundPadding;
+    static RDL2_DATA_API AttributeKey<Float> sBoundPadding;
 };
 
 template <>

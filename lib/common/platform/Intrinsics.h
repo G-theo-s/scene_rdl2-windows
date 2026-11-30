@@ -69,9 +69,11 @@
 
 #include <intrin.h>
 
+#if !defined(__clang__)
 __forceinline uint64 __rdpmc(int i) {
   return __readpmc(i);
 }
+#endif
 
 #if defined(__SSE4_2__)
 

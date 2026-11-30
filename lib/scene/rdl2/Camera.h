@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 #include "AttributeKey.h"
 #include "Node.h"
@@ -57,17 +58,17 @@ public:
         return false;
     }
 
-    static AttributeKey<Float> sNearKey;
-    static AttributeKey<Float> sFarKey;
+    static RDL2_DATA_API AttributeKey<Float> sNearKey;
+    static RDL2_DATA_API AttributeKey<Float> sFarKey;
 
-    static AttributeKey<Float> sMbShutterOpenKey;
-    static AttributeKey<Float> sMbShutterCloseKey;
-    static AttributeKey<Float> sMbShutterBiasKey;
+    static RDL2_DATA_API AttributeKey<Float> sMbShutterOpenKey;
+    static RDL2_DATA_API AttributeKey<Float> sMbShutterCloseKey;
+    static RDL2_DATA_API AttributeKey<Float> sMbShutterBiasKey;
 
-    static AttributeKey<String> sPixelSampleMap;
+    static RDL2_DATA_API AttributeKey<String> sPixelSampleMap;
 
-    static AttributeKey<SceneObject*> sMediumMaterial;
-    static AttributeKey<SceneObject*> sMediumGeometry;
+    static RDL2_DATA_API AttributeKey<SceneObject*> sMediumMaterial;
+    static RDL2_DATA_API AttributeKey<SceneObject*> sMediumGeometry;
 
 private:
     friend class SceneContext;

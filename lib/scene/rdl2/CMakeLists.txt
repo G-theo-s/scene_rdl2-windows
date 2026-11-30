@@ -20,11 +20,21 @@ set(luacSources
     ${CMAKE_CURRENT_SOURCE_DIR}/rdlalib/transforms.lua)
 set(luaSources
     ${CMAKE_CURRENT_SOURCE_DIR}/rdlalib/bin2cc.lua)
+if(WIN32)
+add_custom_command(
+    COMMAND ${LUA_BIN_LUAC} -o rdlalib.luac ${luacSources}
+    COMMAND ${CMAKE_COMMAND} -DLUA_EXE=${LUA_BIN_LUA} -DLUA_SCRIPT=${luaSources} -DBYTECODE=rdlalib.luac -DOUTPUT_CC=rdlalib.cc
+            -P ${OMR_WINPORT_CMAKE_DIR}/lua_bin2cc.cmake
+    DEPENDS ${luacSources} ${luaSources}
+    OUTPUT rdlalib.cc
+    COMMENT "Generates rdlalib.cc from lua souce")
+else()
 add_custom_command(
     COMMAND ${LUA_BIN_LUAC} -o - ${luacSources} | ${LUA_BIN_LUA} ${luaSources} > rdlalib.cc
     DEPENDS ${luacSources} ${luaSources}
     OUTPUT rdlalib.cc
     COMMENT "Generates rdlalib.cc from lua souce")
+endif()
 
 # Add a target that executes the above custom command when built
 add_custom_target(rdlalib DEPENDS rdlalib.cc)
@@ -105,6 +115,7 @@ set_property(TARGET scene_rdl2_tmp
         CommonAttributes.h
         Displacement.h
         DisplayFilter.h
+        DllData.h
         DsoFinder.h
         Dso.h
         EnvMap.h
@@ -262,8 +273,13 @@ add_custom_target(coredata_files ALL DEPENDS ${class_outputs})
 # ( in the 'lib' dir is a symlink scene_rdl2 -> . )
 # ... so consumers can include <scene_rdl2/scene/rdl2/rdl2.isph> at build
 # time. TODO: This is pretty awful, consider other solutions.
+if(WIN32)
+    omr_create_dir_link(. ${CMAKE_CURRENT_BINARY_DIR}/../../scene_rdl2)
+    add_custom_target(scene_rdl2_symlink ALL)
+else()
 add_custom_target(scene_rdl2_symlink ALL
     COMMAND ${CMAKE_COMMAND} -E create_symlink . ${CMAKE_CURRENT_BINARY_DIR}/../../scene_rdl2)
+endif()
 
 
 # =============================================================

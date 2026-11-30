@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 #include "AttributeKey.h"
 #include "SceneClass.h"
@@ -26,7 +27,7 @@ public:
     static SceneObjectInterface declare(SceneClass& sceneClass);
 
     // Attributes common to all Nodes.
-    static AttributeKey<Mat4d> sNodeXformKey;
+    static RDL2_DATA_API AttributeKey<Mat4d> sNodeXformKey;
 };
 
 template <>

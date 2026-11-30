@@ -790,7 +790,11 @@ SceneContext::loadAllSceneClasses()
     std::string remaining(getDsoPath());
     while (!remaining.empty()) {
         // Grab the next path entry.
+#if defined(_WIN32)
+        std::size_t colonPos = remaining.find_first_of(';'); // DsoFinder joins with ';' on Windows (C:\...)
+#else
         std::size_t colonPos = remaining.find_first_of(':');
+#endif
         std::string directory = remaining.substr(0, colonPos);
         std::filesystem::path p(directory);
         if (std::filesystem::exists(p)) {

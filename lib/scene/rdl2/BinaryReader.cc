@@ -459,7 +459,7 @@ BinaryReader::unpackValue(ValueContainerDeq &vContainerDeq,
         sceneObject.set(keyGen<Int>(transientEncoding, attributeId, attributeName, sceneClass), val, timestep);
     } break;
     case ValueContainerUtil::ValueType::LONG : {
-        long val; vContainerDeq.deqLong(val);
+        int64_t val; vContainerDeq.deqLong(val);
         sceneObject.set(keyGen<Long>(transientEncoding, attributeId, attributeName, sceneClass), Long(val), timestep);
     } break;
     case ValueContainerUtil::ValueType::FLOAT : {

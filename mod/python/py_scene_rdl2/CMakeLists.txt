@@ -92,6 +92,10 @@ endif()
 
 # Suppress prefix "lib" because Python does not allow this prefix
 set_target_properties(${component} PROPERTIES PREFIX "")
+if(WIN32)
+    # a Python extension module is a .pyd on Windows
+    set_target_properties(${component} PROPERTIES SUFFIX ".pyd")
+endif()
 
 # Set standard compile/link options
 SceneRdl2_cxx_compile_definitions(${component})
@@ -105,6 +109,18 @@ set(python_install_dir
 # materialx_shaders needs to use the module before it gets installed so
 # make it useable in the build directory by copying the __init__.py file
 # and adding a fake scene_rdl2 directory using a symbolic link
+if(WIN32)
+    # no cp / ln: copy with CMake, link the directory with a junction (needs no privilege)
+    file(TO_NATIVE_PATH "${CMAKE_CURRENT_BINARY_DIR}/scene_rdl2" _py_link)
+    file(TO_NATIVE_PATH "${CMAKE_CURRENT_BINARY_DIR}" _py_target)
+    add_custom_command(
+        OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/__init__.py
+        OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/scene_rdl2
+        COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/__init__.py ${CMAKE_CURRENT_BINARY_DIR}/__init__.py
+        COMMAND cmd /c "if not exist \"${_py_link}\" mklink /J \"${_py_link}\" \"${_py_target}\" >nul"
+        DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/__init__.py
+    )
+else()
 add_custom_command(
 	OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/__init__.py
 	OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/scene_rdl2
@@ -112,6 +128,7 @@ add_custom_command(
 	COMMAND ln -s ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_BINARY_DIR}/scene_rdl2
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/__init__.py
 )
+endif()
 	
 add_custom_target(
 	scene_rdl2_module ALL

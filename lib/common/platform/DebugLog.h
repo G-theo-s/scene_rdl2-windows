@@ -48,8 +48,17 @@
   #pragma warning(disable:4127)
   // for warning C4996: 'sprintf': This function or variable may be unsafe.
   #pragma warning(disable:4996)
+  #ifndef NOMINMAX
   #define NOMINMAX
+  #endif
+  #ifndef WIN32_LEAN_AND_MEAN
   #define WIN32_LEAN_AND_MEAN
+  #endif
+  // no GDI: wingdi.h defines ERROR, TRANSPARENT, OPAQUE... as macros, which clash with ordinary
+  // identifiers (e.g. enum values) in every file that includes this header
+  #ifndef NOGDI
+  #define NOGDI
+  #endif
   #include <windows.h>
   #undef near
   #undef far

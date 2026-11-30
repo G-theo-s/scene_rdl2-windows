@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 // Include this before any other includes!
 #include <scene_rdl2/common/platform/Platform.h>
@@ -119,28 +120,28 @@ private:
     // through the whole program, so we can use its address as a key into the
     // Lua registry that is guaranteed to not collide with anything else.
     // Hacktastic!
-    static const char LUA_REGISTRY_KEY;
+    static RDL2_DATA_API const char LUA_REGISTRY_KEY;
 
     // Constants for the names of each metatable we export.
-    static const char* SCENE_OBJECT_METATABLE;
-    static const char* GEOMETRY_SET_METATABLE;
-    static const char* LIGHT_SET_METATABLE;
-    static const char* LIGHTFILTER_SET_METATABLE;
-    static const char* SHADOW_SET_METATABLE;
-    static const char* SHADOW_RECEIVER_SET_METATABLE;
-    static const char* TRACE_SET_METATABLE;
-    static const char* LAYER_METATABLE;
-    static const char* METADATA_METATABLE;
-    static const char* RGB_METATABLE;
-    static const char* RGBA_METATABLE;
-    static const char* VEC2_METATABLE;
-    static const char* VEC3_METATABLE;
-    static const char* VEC4_METATABLE;
-    static const char* MAT3_METATABLE;
-    static const char* MAT4_METATABLE;
-    static const char* BOUND_VALUE_METATABLE;
-    static const char* BLURRED_VALUE_METATABLE;
-    static const char* UNDEF_VALUE_METATABLE;
+    static RDL2_DATA_API const char* SCENE_OBJECT_METATABLE;
+    static RDL2_DATA_API const char* GEOMETRY_SET_METATABLE;
+    static RDL2_DATA_API const char* LIGHT_SET_METATABLE;
+    static RDL2_DATA_API const char* LIGHTFILTER_SET_METATABLE;
+    static RDL2_DATA_API const char* SHADOW_SET_METATABLE;
+    static RDL2_DATA_API const char* SHADOW_RECEIVER_SET_METATABLE;
+    static RDL2_DATA_API const char* TRACE_SET_METATABLE;
+    static RDL2_DATA_API const char* LAYER_METATABLE;
+    static RDL2_DATA_API const char* METADATA_METATABLE;
+    static RDL2_DATA_API const char* RGB_METATABLE;
+    static RDL2_DATA_API const char* RGBA_METATABLE;
+    static RDL2_DATA_API const char* VEC2_METATABLE;
+    static RDL2_DATA_API const char* VEC3_METATABLE;
+    static RDL2_DATA_API const char* VEC4_METATABLE;
+    static RDL2_DATA_API const char* MAT3_METATABLE;
+    static RDL2_DATA_API const char* MAT4_METATABLE;
+    static RDL2_DATA_API const char* BOUND_VALUE_METATABLE;
+    static RDL2_DATA_API const char* BLURRED_VALUE_METATABLE;
+    static RDL2_DATA_API const char* UNDEF_VALUE_METATABLE;
 
     // Creates all the metatables an RDLA file is expected to need.
     void createMetatables();

@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 #include "Camera.h"
 #include "Node.h"
@@ -120,28 +121,28 @@ public:
     bool requiresGeometryUpdate(UpdateHelper& sceneObjects, int depth);
 
     // Attributes common to all Geometries.
-    static AttributeKey<String> sLabel;
-    static AttributeKey<SceneObjectVector> sReferenceGeometries;
-    static AttributeKey<Bool> sStaticKey;
-    static AttributeKey<Int> sSideTypeKey;
-    static AttributeKey<Bool> sReverseNormals;
-    static AttributeKey<Bool> sVisibleCamera;
-    static AttributeKey<Bool> sVisibleShadow;
-    static AttributeKey<Bool> sVisibleDiffuseReflection;
-    static AttributeKey<Bool> sVisibleDiffuseTransmission;
-    static AttributeKey<Bool> sVisibleGlossyReflection;
-    static AttributeKey<Bool> sVisibleGlossyTransmission;
-    static AttributeKey<Bool> sVisibleMirrorReflection;
-    static AttributeKey<Bool> sVisibleMirrorTransmission;
-    static AttributeKey<Bool> sVisiblePhase;
-    static AttributeKey<Float> sRayEpsilon;
-    static AttributeKey<Float> sShadowRayEpsilon;
-    static AttributeKey<String> sShadowReceiverLabel;
-    static AttributeKey<String> sShadowExclusionMappings;
-    static AttributeKey<Bool> sContainsCamera;
-    static AttributeKey<SceneObject*> sDicingCamera;
-    static AttributeKey<Bool> sUseLocalMotionBlur;
-    static AttributeKey<Bool> sUseLocalCameraMotionBlur;
+    static RDL2_DATA_API AttributeKey<String> sLabel;
+    static RDL2_DATA_API AttributeKey<SceneObjectVector> sReferenceGeometries;
+    static RDL2_DATA_API AttributeKey<Bool> sStaticKey;
+    static RDL2_DATA_API AttributeKey<Int> sSideTypeKey;
+    static RDL2_DATA_API AttributeKey<Bool> sReverseNormals;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleCamera;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleShadow;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleDiffuseReflection;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleDiffuseTransmission;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleGlossyReflection;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleGlossyTransmission;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleMirrorReflection;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleMirrorTransmission;
+    static RDL2_DATA_API AttributeKey<Bool> sVisiblePhase;
+    static RDL2_DATA_API AttributeKey<Float> sRayEpsilon;
+    static RDL2_DATA_API AttributeKey<Float> sShadowRayEpsilon;
+    static RDL2_DATA_API AttributeKey<String> sShadowReceiverLabel;
+    static RDL2_DATA_API AttributeKey<String> sShadowExclusionMappings;
+    static RDL2_DATA_API AttributeKey<Bool> sContainsCamera;
+    static RDL2_DATA_API AttributeKey<SceneObject*> sDicingCamera;
+    static RDL2_DATA_API AttributeKey<Bool> sUseLocalMotionBlur;
+    static RDL2_DATA_API AttributeKey<Bool> sUseLocalCameraMotionBlur;
 
     /// Returns whether the internal procedural geometric data has been deformed.
     /// WARNING: assumes that procedural exists, verify that getProcedural

@@ -31,7 +31,7 @@
      #include <sys/types.h>
      #include <sys/socket.h>
      #include <sys/uio.h>
-#else
+#elif !defined(_WIN32)
 #include <sys/sendfile.h>
 #endif
 #include <unistd.h>
@@ -141,7 +141,11 @@ findFile(const std::string& name, const std::string& searchPath)
     std::string remaining = searchPath;
     while (!remaining.empty()) {
         // Grab the next path entry.
+#if defined(_WIN32)
+        std::size_t colonPos = remaining.find_first_of(';'); // path lists use ';' on Windows (C:\...)
+#else
         std::size_t colonPos = remaining.find_first_of(':');
+#endif
         std::string directory = remaining.substr(0, colonPos);
 
         // Concatenate it with the filename and check for existence.

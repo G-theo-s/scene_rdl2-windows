@@ -14,6 +14,7 @@
 #include <iomanip>
 #include <iostream>
 #include <stdlib.h> // posix_memalign
+#include <scene_rdl2/common/platform/Platform.h> // alignedMalloc / alignedFree
 #include <sys/stat.h> // stat()
 #include <type_traits> // is_same
 
@@ -556,7 +557,7 @@ SnapshotDeltaTestUtil<T, W>::allocVecValueAlign(const std::vector<T>& vec)
 
     size_t size = vec.size() * sizeof(T);
     void* addr;
-    posix_memalign(&addr, alignedSize, size);
+    addr = scene_rdl2::util::alignedMalloc(size ? size : 1, alignedSize);
 
     std::memcpy(addr, &vec[0], size);
     return addr;
@@ -570,7 +571,7 @@ SnapshotDeltaTestUtil<T, W>::allocVecWeightAlign(const std::vector<W>& vec)
 
     size_t size = vec.size() * sizeof(W);
     void* addr;
-    posix_memalign(&addr, alignedSize, size);
+    addr = scene_rdl2::util::alignedMalloc(size ? size : 1, alignedSize);
 
     std::memcpy(addr, &vec[0], size);
     return addr;
@@ -584,7 +585,7 @@ SnapshotDeltaTestUtil<T, W>::allocVecValueAlign(size_t w, size_t h, size_t numCh
 
     size_t size = w * h * numChan * sizeof(T);
     void* addr;
-    posix_memalign(&addr, alignedSize, size);
+    addr = scene_rdl2::util::alignedMalloc(size ? size : 1, alignedSize);
     return addr;
 }
 
@@ -596,7 +597,7 @@ SnapshotDeltaTestUtil<T, W>::allocVecWeightAlign(size_t w, size_t h)
 
     size_t size = w * h * sizeof(W);
     void* addr;
-    posix_memalign(&addr, alignedSize, size);
+    addr = scene_rdl2::util::alignedMalloc(size ? size : 1, alignedSize);
     return addr;
 }
 

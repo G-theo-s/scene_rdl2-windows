@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #pragma once
+#include "DllData.h"
 
 #include "SceneClass.h"
 #include "SceneObject.h"
@@ -176,7 +177,7 @@ protected:
     // Registry of possible logging events, used for logging while shading.
     // Shared amongst all shaders
     //
-    static ShaderLogEventRegistry sLogEventRegistry;
+    static RDL2_DATA_API ShaderLogEventRegistry sLogEventRegistry;
 
     //
     // The list of attributes required specifically by this Shader.

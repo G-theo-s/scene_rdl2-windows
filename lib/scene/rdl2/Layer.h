@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 #include "TraceSet.h"
 
@@ -426,13 +427,13 @@ private:
                         int depth);
 
 private:
-    static AttributeKey<SceneObjectVector> sDisplacementsKey;
-    static AttributeKey<SceneObjectVector> sVolumeShadersKey;
-    static AttributeKey<SceneObjectVector> sSurfaceShadersKey;
-    static AttributeKey<SceneObjectVector> sLightSetsKey;
-    static AttributeKey<SceneObjectVector> sLightFilterSetsKey;
-    static AttributeKey<SceneObjectVector> sShadowSetsKey;
-    static AttributeKey<SceneObjectVector> sShadowReceiverSetsKey;
+    static RDL2_DATA_API AttributeKey<SceneObjectVector> sDisplacementsKey;
+    static RDL2_DATA_API AttributeKey<SceneObjectVector> sVolumeShadersKey;
+    static RDL2_DATA_API AttributeKey<SceneObjectVector> sSurfaceShadersKey;
+    static RDL2_DATA_API AttributeKey<SceneObjectVector> sLightSetsKey;
+    static RDL2_DATA_API AttributeKey<SceneObjectVector> sLightFilterSetsKey;
+    static RDL2_DATA_API AttributeKey<SceneObjectVector> sShadowSetsKey;
+    static RDL2_DATA_API AttributeKey<SceneObjectVector> sShadowReceiverSetsKey;
 
     bool mLightSetsChanged;
     bool mLightFilterSetsChanged;

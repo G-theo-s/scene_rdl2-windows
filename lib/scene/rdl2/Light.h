@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 #include "AttributeKey.h"
 #include "Node.h"
@@ -41,49 +42,49 @@ public:
     int getVisibilityMask() const;
 
     // Attributes common to all Lights.
-    static AttributeKey<Bool>  sOnKey;
-    static AttributeKey<Bool>  sMbKey;
-    static AttributeKey<Int> sVisibleInCameraKey;
-    static AttributeKey<Rgb> sColorKey;
-    static AttributeKey<Float> sIntensityKey;
-    static AttributeKey<Float> sExposureKey;
-    static AttributeKey<Float> sMaxShadowDistanceKey;
-    static AttributeKey<Float> sMinShadowDistanceKey;
+    static RDL2_DATA_API AttributeKey<Bool>  sOnKey;
+    static RDL2_DATA_API AttributeKey<Bool>  sMbKey;
+    static RDL2_DATA_API AttributeKey<Int> sVisibleInCameraKey;
+    static RDL2_DATA_API AttributeKey<Rgb> sColorKey;
+    static RDL2_DATA_API AttributeKey<Float> sIntensityKey;
+    static RDL2_DATA_API AttributeKey<Float> sExposureKey;
+    static RDL2_DATA_API AttributeKey<Float> sMaxShadowDistanceKey;
+    static RDL2_DATA_API AttributeKey<Float> sMinShadowDistanceKey;
     /// enum PresenceShadows {
     ///    PRESENCE_SHADOWS_OFF,         // Presence shadows off for this light.
     ///    PRESENCE_SHADOWS_ON,          // Presence shadows on for this light.
     ///    PRESENCE_SHADOWS_USE_GLOBAL,  // Use "enable presence shadows" from scene vars.
     /// };
-    static AttributeKey<Int> sPresenceShadowsKey;
-    static AttributeKey<Bool> sRayTerminationKey;
+    static RDL2_DATA_API AttributeKey<Int> sPresenceShadowsKey;
+    static RDL2_DATA_API AttributeKey<Bool> sRayTerminationKey;
     /// see enum class TextureFilterType above
-    static AttributeKey<Int> sTextureFilterKey;
+    static RDL2_DATA_API AttributeKey<Int> sTextureFilterKey;
 
-    static AttributeKey<String> sTextureKey;
-    static AttributeKey<Rgb> sSaturationKey;
-    static AttributeKey<Rgb> sContrastKey;
-    static AttributeKey<Rgb> sGammaKey;
-    static AttributeKey<Rgb> sGainKey;
-    static AttributeKey<Rgb> sOffsetKey;
-    static AttributeKey<Vec3f> sTemperatureKey;
-    static AttributeKey<Float> sTextureRotationKey;
-    static AttributeKey<Vec2f> sTextureTranslationKey;
-    static AttributeKey<Vec2f> sTextureCoverageKey;
-    static AttributeKey<Float> sTextureRepsUKey;
-    static AttributeKey<Float> sTextureRepsVKey;
-    static AttributeKey<Bool> sTextureMirrorUKey;
-    static AttributeKey<Bool> sTextureMirrorVKey;
-    static AttributeKey<Rgb> sTextureBorderColorKey;
-    static AttributeKey<SceneObjectVector> sLightFiltersKey;
-    static AttributeKey<String> sLabel;
+    static RDL2_DATA_API AttributeKey<String> sTextureKey;
+    static RDL2_DATA_API AttributeKey<Rgb> sSaturationKey;
+    static RDL2_DATA_API AttributeKey<Rgb> sContrastKey;
+    static RDL2_DATA_API AttributeKey<Rgb> sGammaKey;
+    static RDL2_DATA_API AttributeKey<Rgb> sGainKey;
+    static RDL2_DATA_API AttributeKey<Rgb> sOffsetKey;
+    static RDL2_DATA_API AttributeKey<Vec3f> sTemperatureKey;
+    static RDL2_DATA_API AttributeKey<Float> sTextureRotationKey;
+    static RDL2_DATA_API AttributeKey<Vec2f> sTextureTranslationKey;
+    static RDL2_DATA_API AttributeKey<Vec2f> sTextureCoverageKey;
+    static RDL2_DATA_API AttributeKey<Float> sTextureRepsUKey;
+    static RDL2_DATA_API AttributeKey<Float> sTextureRepsVKey;
+    static RDL2_DATA_API AttributeKey<Bool> sTextureMirrorUKey;
+    static RDL2_DATA_API AttributeKey<Bool> sTextureMirrorVKey;
+    static RDL2_DATA_API AttributeKey<Rgb> sTextureBorderColorKey;
+    static RDL2_DATA_API AttributeKey<SceneObjectVector> sLightFiltersKey;
+    static RDL2_DATA_API AttributeKey<String> sLabel;
 
     // visibility flags
-    static AttributeKey<Bool> sVisibleDiffuseReflection;
-    static AttributeKey<Bool> sVisibleDiffuseTransmission;
-    static AttributeKey<Bool> sVisibleGlossyReflection;
-    static AttributeKey<Bool> sVisibleGlossyTransmission;
-    static AttributeKey<Bool> sVisibleMirrorReflection;
-    static AttributeKey<Bool> sVisibleMirrorTransmission;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleDiffuseReflection;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleDiffuseTransmission;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleGlossyReflection;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleGlossyTransmission;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleMirrorReflection;
+    static RDL2_DATA_API AttributeKey<Bool> sVisibleMirrorTransmission;
 };
 
 template <>

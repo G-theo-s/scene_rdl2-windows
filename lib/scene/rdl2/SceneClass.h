@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 // Include this before any other includes!
 #include <scene_rdl2/common/platform/Platform.h>
@@ -440,7 +441,7 @@ public:
     void setOutputType(AttributeType outputType) { mOutputType= outputType; }
 
     // Metadata Keys
-    static const std::string sComment;
+    static RDL2_DATA_API const std::string sComment;
 
 private:
     typedef std::unordered_map<std::string, Attribute*> AttributeMap;

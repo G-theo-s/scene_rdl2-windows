@@ -119,9 +119,9 @@ class RdlaFilter:
 
         # Regex used to capture typical rdla object reference in the form:
         # ObjectType("ObjectName")
-        self.component_regex = re.compile('(\w*)\(\"(.*?)\"\)')
+        self.component_regex = re.compile(r'(\w*)\(\"(.*?)\"\)')
 
-        self.param_regex = re.compile('\[\"(.*?)\"\]\s*=\s*(.*?),$')
+        self.param_regex = re.compile(r'\[\"(.*?)\"\]\s*=\s*(.*?),$')
 
         self.blur_regex = re.compile(r'Mat4\([^)]*\)')
         self.vector_type_regex = re.compile(r'(Vec3\([^)]*\))|(Rgb\([^)]*\))|(Vec2\([^)]*\))')
@@ -150,8 +150,8 @@ class RdlaFilter:
 
         camera = self.get_object_from_parameter(scene_variables, "camera")
         if not camera:
+            camera_class_list = ['Camera']
             for scene_class in self.rdl2_print_dict.keys():
-                camera_class_list = ['Camera']
                 if 'Camera' in scene_class:
                     camera_class_list.append(scene_class)
             camera = self.get_first_object_of_type(camera_class_list)
@@ -983,7 +983,7 @@ class RdlaFilter:
             if param_value == float(param_def.default):
                 return True
         elif param_def._type in {"Vec2f", "Vec3f", "Rgb"}:
-            regex = re.compile(".*\((.*?),(.*?)(?:,(.*?))*\)")
+            regex = re.compile(r".*\((.*?),(.*?)(?:,(.*?))*\)")
             match = re.search(regex, param_value)
             match_default = re.search(regex, param_def.default)
             if match and match_default:
@@ -1046,7 +1046,7 @@ class RdlaFilter:
                 return line
 
         elif param_def._type in {"Vec2f", "Vec3f", "Rgb"}:
-            match = re.search("^(Rgb|Vec2|Vec3)\((.*?), (.*?), (.*?)\)$", param_value)
+            match = re.search(r"^(Rgb|Vec2|Vec3)\((.*?), (.*?), (.*?)\)$", param_value)
             if match:
                 try:
                     typ = match.group(1)

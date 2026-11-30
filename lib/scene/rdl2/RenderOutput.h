@@ -4,6 +4,7 @@
 /// @file RenderOutput.h
 
 #pragma once
+#include "DllData.h"
 
 #include "AttributeKey.h"
 #include "SceneClass.h"
@@ -286,43 +287,43 @@ public:
     const Camera* getCamera() const;
 
 private:
-    static AttributeKey<Bool> sAttrActive;
-    static AttributeKey<Int> sAttrResult;
-    static AttributeKey<String> sAttrOutputType;
-    static AttributeKey<int> sAttrStateVariable;
-    static AttributeKey<String> sAttrPrimitiveAttribute;
-    static AttributeKey<Int> sAttrPrimitiveAttributeType;
-    static AttributeKey<String> sAttrMaterialAov;
-    static AttributeKey<Bool> sAttrMaterialAovSecondaryRays;
-    static AttributeKey<String> sAttrLpe;
-    static AttributeKey<String> sAttrVisibilityAov;
-    static AttributeKey<String> sAttrFileName;
-    static AttributeKey<String> sAttrFilePart;
-    static AttributeKey<Int> sAttrCompression;
-    static AttributeKey<Float> sAttrCompressionLevel;
-    static AttributeKey<String> sAttrChannelName;
-    static AttributeKey<Int> sAttrChannelSuffixMode;
-    static AttributeKey<Int> sAttrChannelFormat;
-    static AttributeKey<Int> sAttrMathFilter;
-    static AttributeKey<SceneObject *> sAttrExrHeaderAttributes;
-    static AttributeKey<Int> sAttrDenoiserInput;
-    static AttributeKey<Bool> sAttrDenoise;
-    static AttributeKey<String> sAttrCheckpointFileName;
-    static AttributeKey<String> sAttrCheckpointMultiVersionFileName;
-    static AttributeKey<String> sAttrResumeFileName;
-    static AttributeKey<Int> sAttrCryptomatteDepth;
-    static AttributeKey<Bool> sAttrCryptomatteOutputPositions;
-    static AttributeKey<Bool> sAttrCryptomatteOutputP0;
-    static AttributeKey<Bool> sAttrCryptomatteOutputNormals;
-    static AttributeKey<Bool> sAttrCryptomatteOutputBeauty;
-    static AttributeKey<Bool> sAttrCryptomatteOutputRefP;
-    static AttributeKey<Bool> sAttrCryptomatteOutputRefN;
-    static AttributeKey<Bool> sAttrCryptomatteOutputUV;
-    static AttributeKey<Bool> sAttrCryptomatteSupportResumeRender;
-    static AttributeKey<Bool> sAttrCryptomatteRecordReflected;
-    static AttributeKey<Bool> sAttrCryptomatteRecordRefracted;
-    static AttributeKey<SceneObject*> sCamera;
-    static AttributeKey<SceneObject*> sAttrDisplayFilter;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrActive;
+    static RDL2_DATA_API AttributeKey<Int> sAttrResult;
+    static RDL2_DATA_API AttributeKey<String> sAttrOutputType;
+    static RDL2_DATA_API AttributeKey<int> sAttrStateVariable;
+    static RDL2_DATA_API AttributeKey<String> sAttrPrimitiveAttribute;
+    static RDL2_DATA_API AttributeKey<Int> sAttrPrimitiveAttributeType;
+    static RDL2_DATA_API AttributeKey<String> sAttrMaterialAov;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrMaterialAovSecondaryRays;
+    static RDL2_DATA_API AttributeKey<String> sAttrLpe;
+    static RDL2_DATA_API AttributeKey<String> sAttrVisibilityAov;
+    static RDL2_DATA_API AttributeKey<String> sAttrFileName;
+    static RDL2_DATA_API AttributeKey<String> sAttrFilePart;
+    static RDL2_DATA_API AttributeKey<Int> sAttrCompression;
+    static RDL2_DATA_API AttributeKey<Float> sAttrCompressionLevel;
+    static RDL2_DATA_API AttributeKey<String> sAttrChannelName;
+    static RDL2_DATA_API AttributeKey<Int> sAttrChannelSuffixMode;
+    static RDL2_DATA_API AttributeKey<Int> sAttrChannelFormat;
+    static RDL2_DATA_API AttributeKey<Int> sAttrMathFilter;
+    static RDL2_DATA_API AttributeKey<SceneObject *> sAttrExrHeaderAttributes;
+    static RDL2_DATA_API AttributeKey<Int> sAttrDenoiserInput;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrDenoise;
+    static RDL2_DATA_API AttributeKey<String> sAttrCheckpointFileName;
+    static RDL2_DATA_API AttributeKey<String> sAttrCheckpointMultiVersionFileName;
+    static RDL2_DATA_API AttributeKey<String> sAttrResumeFileName;
+    static RDL2_DATA_API AttributeKey<Int> sAttrCryptomatteDepth;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrCryptomatteOutputPositions;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrCryptomatteOutputP0;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrCryptomatteOutputNormals;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrCryptomatteOutputBeauty;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrCryptomatteOutputRefP;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrCryptomatteOutputRefN;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrCryptomatteOutputUV;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrCryptomatteSupportResumeRender;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrCryptomatteRecordReflected;
+    static RDL2_DATA_API AttributeKey<Bool> sAttrCryptomatteRecordRefracted;
+    static RDL2_DATA_API AttributeKey<SceneObject*> sCamera;
+    static RDL2_DATA_API AttributeKey<SceneObject*> sAttrDisplayFilter;
 };
 
 template<>

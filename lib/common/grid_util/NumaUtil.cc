@@ -14,7 +14,7 @@
 #include <sys/syscall.h> // __MR_mbind
 #include <unistd.h> // syscall(), sysconf()
 
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
 #include <errno.h>
 #include <sys/sysctl.h>
 #include <thread>
@@ -70,7 +70,7 @@ unknownNumaIdAndThrowException(const std::string& msg, const std::string& modeSt
     throw scene_rdl2::except::RuntimeError(ostr.str());
 }
 
-#ifndef PLATFORM_APPLE
+#if !defined(PLATFORM_APPLE) && !defined(PLATFORM_WINDOWS)
 std::string
 getSingleLine(const std::string& fileName, std::string& errMsg)
 {
@@ -94,7 +94,7 @@ getSingleLine(const std::string& fileName, std::string& errMsg)
 }
 #endif // end of !PLATFORM_APPLE
 
-#ifndef PLATFORM_APPLE
+#if !defined(PLATFORM_APPLE) && !defined(PLATFORM_WINDOWS)
 std::vector<unsigned>
 getIdTbl(const std::string& infoFileName)
 //
@@ -138,7 +138,7 @@ getNumaNodeIdTbl(const std::string& modeStr)
     };
     
     if (modeStr == "localhost") {
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
         setTbl(1); // Mac is UMA, we return single id. 
 #else // !PLATFORM_APPLE    
         constexpr const char* infoFileName = "/sys/devices/system/node/online";
@@ -169,7 +169,7 @@ getLocalhostNumaNodeMemSize(const unsigned numaNodeId)
 // Might throw an exception scene_rdl2::except::RuntimeError() if an error occurs
 //
 {    
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
     // We assume Mac is single NUMA-node
     int64_t memSize = 0;
     size_t memSizeLen = sizeof(memSize);
@@ -273,7 +273,7 @@ getNumaNodeMemSize(const std::string& modeStr, const unsigned numaNodeId)
 std::vector<unsigned>
 getLocalhostNumaNodeCpuIdTbl(const unsigned numaNodeId)
 {
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
     // We have to get total CPU count and assume all CPUs are belong to the single NUMA-node.
     unsigned totalCpu = std::thread::hardware_concurrency();
     std::vector<unsigned> cpuIdTbl;
@@ -373,7 +373,7 @@ getLocalhostNumaNodeDistance(const unsigned numaNodeId)
 // Might throw an exception scene_rdl2::except::RuntimeError if an error occurs
 //
 {
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
     // We assume Mac as Single item with distance 10
     std::vector<int> distanceTbl(1,10);
     return distanceTbl;
@@ -467,7 +467,7 @@ getNumaNodeDistance(const std::string& modeStr, const unsigned numaNodeId)
 
 //------------------------------------------------------------------------------------------
 
-#ifndef PLATFORM_APPLE
+#if !defined(PLATFORM_APPLE) && !defined(PLATFORM_WINDOWS)
 long
 sysCallMBind(void* const addr,
              const unsigned long size,
@@ -483,7 +483,7 @@ sysCallMBind(void* const addr,
 }
 #endif // end !PLATFORM_APPLE
 
-#ifndef PLATFORM_APPLE
+#if !defined(PLATFORM_APPLE) && !defined(PLATFORM_WINDOWS)
 void*
 numaNodeMBind(const unsigned numaNodeId,
               void* const memory,
@@ -518,7 +518,7 @@ numaNodeMBind(const unsigned numaNodeId,
 }
 #endif // end of !PLATFORM_APPLE
 
-#ifndef PLATFORM_APPLE
+#if !defined(PLATFORM_APPLE) && !defined(PLATFORM_WINDOWS)
 long
 sysCallMovePages(const int pId,
                  const unsigned long count,
@@ -538,7 +538,7 @@ mmapMemory(const size_t size)
 //
 {
     // mmap returned address is always aligned by pagesize.
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
     void* const memory = mmap(nullptr,
                               size,
                               PROT_READ | PROT_WRITE,
@@ -598,7 +598,7 @@ NumaNode::alloc(const size_t size) const
 // Might throw an exception except::RuntimeError(std::string) if an error occurs
 //
 {
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
     return mmapMemory(size);
 #else // !PLATFORM_APPLE
     return numaNodeMBind(mNodeId, mmapMemory(size), size);
@@ -639,7 +639,7 @@ NumaNode::alignedFree(void* const alignedMemory, const size_t size) const
 bool
 NumaNode::isBelongMem(void* const memory, const size_t size) const
 {
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
     return true; // always true
 #else // !PLATFORM_APPLE    
     const size_t pageSize = getPageSize();
@@ -673,7 +673,7 @@ NumaNode::isBelongCpu(const unsigned cpuId) const
 {
     if (isEmptyCPU()) return false;
 
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
     return true; // always true
 #else // !PLATFORM_APPLE    
     if (cpuId < mCpuIdList.front() || mCpuIdList.back() < cpuId) return false;
@@ -771,7 +771,7 @@ NumaUtil::findNumaNodeByCpuId(const unsigned cpuId) const
 std::vector<unsigned>
 NumaUtil::genActiveNumaNodeIdTblByCpuIdTbl(const std::vector<unsigned>& cpuIdTbl) const
 {
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
     std::vector<unsigned> numaNodeIdTbl(1, 0);
     return numaNodeIdTbl;
 #else // !PLATFORM_APPLE    
@@ -814,7 +814,7 @@ NumaUtil::genActiveNumaNodeIdTblByCpuIdTbl(const std::vector<unsigned>& cpuIdTbl
 unsigned
 NumaUtil::findNumaNodeByMemAddr(void* addr)
 {
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
     return 0; // return nodeId = 0
 #else // !PLATFORM_APPLE    
     int numaNodeId;

@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 #include "Node.h"
 
@@ -24,7 +25,7 @@ public:
     virtual void getReferencedLightFilters(std::unordered_set<const rdl2::LightFilter *>& filters) const {}
 
     // Attributes common to all LightFilters.
-    static AttributeKey<Bool> sOnKey;
+    static RDL2_DATA_API AttributeKey<Bool> sOnKey;
 };
 
 template <>

@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <scene_rdl2/common/platform/Platform.h> // alignedFree
 #include <cstdint>
 #include <memory> // shared_ptr
 #include <string>
@@ -50,12 +51,12 @@ public:
     }
     ~SnapshotDeltaTestData()
     {
-        free(mOrgValBuff);
-        free(mOrgWgtBuff);
-        free(mDstValBuff);
-        free(mDstWgtBuff);
-        free(mSrcValBuff);
-        free(mSrcWgtBuff);
+        scene_rdl2::util::alignedFree(mOrgValBuff);
+        scene_rdl2::util::alignedFree(mOrgWgtBuff);
+        scene_rdl2::util::alignedFree(mDstValBuff);
+        scene_rdl2::util::alignedFree(mDstWgtBuff);
+        scene_rdl2::util::alignedFree(mSrcValBuff);
+        scene_rdl2::util::alignedFree(mSrcWgtBuff);
         mOrgValBuff = nullptr;
         mOrgWgtBuff = nullptr;
         mDstValBuff = nullptr;

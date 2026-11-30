@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #pragma once
+#include "DllData.h"
 
 #include "RootShader.h"
 
@@ -84,11 +85,11 @@ public:
         return get(sSurfaceOpacityThreshold);
     }
 
-    static AttributeKey<String> sLabel;
-    static AttributeKey<Int> sBakeResolutionMode;
-    static AttributeKey<Int> sBakeDivisions;
-    static AttributeKey<Float> sBakeVoxelSize;
-    static AttributeKey<Float> sSurfaceOpacityThreshold;
+    static RDL2_DATA_API AttributeKey<String> sLabel;
+    static RDL2_DATA_API AttributeKey<Int> sBakeResolutionMode;
+    static RDL2_DATA_API AttributeKey<Int> sBakeDivisions;
+    static RDL2_DATA_API AttributeKey<Float> sBakeVoxelSize;
+    static RDL2_DATA_API AttributeKey<Float> sSurfaceOpacityThreshold;
 };
 
 

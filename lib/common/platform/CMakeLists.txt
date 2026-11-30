@@ -26,6 +26,7 @@ set_property(TARGET ${component}
         Platform.h
         Platform.hh
         Platform.isph
+        StringHash.h
 )
 
 target_include_directories(${component}

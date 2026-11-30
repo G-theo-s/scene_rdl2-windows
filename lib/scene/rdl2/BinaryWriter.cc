@@ -503,7 +503,7 @@ BinaryWriter::showValue(const SceneObject &sObj, const Attribute *attr, int time
         ostr << "int:" << sObj.get(AttributeKey<Int>(*attr), static_cast<AttributeTimestep>(timeStep));
         break;
     case TYPE_LONG:
-        ostr << "long:" << sObj.get(AttributeKey<int64_t>(*attr), static_cast<AttributeTimestep>(timeStep));
+        ostr << "int64_t:" << sObj.get(AttributeKey<int64_t>(*attr), static_cast<AttributeTimestep>(timeStep));
         break;
     case TYPE_FLOAT:
         ostr << "float:" << sObj.get(AttributeKey<Float>(*attr), static_cast<AttributeTimestep>(timeStep));

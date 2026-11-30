@@ -154,7 +154,7 @@
 #  define __hidden __attribute__ ((visibility ("hidden")))
 #endif
 
-#ifdef __WIN32__
+#if defined(__WIN32__) && !defined(__clang__)
 #undef __noinline
 #define __noinline             __declspec(noinline)
 //#define __forceinline          __forceinline
@@ -547,6 +547,10 @@ namespace util {
       MNRY_ASSERT(align >= sizeof(void*));
 
       void* memptr = nullptr;
+#if defined(_WIN32)
+      memptr = _aligned_malloc(size ? size : 1, align);
+      MNRY_ASSERT(memptr != nullptr, "Insufficient memory");
+#else
 #if defined(DEBUG)
       const int error =
 #endif
@@ -556,10 +560,15 @@ namespace util {
       MNRY_ASSERT(error != ENOMEM, "Insufficient memory");
       MNRY_ASSERT(error == 0, "Some unexpected error");
 #endif
+#endif
       return memptr;
   }
 
+#if defined(_WIN32)
+  inline void alignedFree(const void* ptr)      { _aligned_free(const_cast<void *>(ptr)); }
+#else
   inline void alignedFree(const void* ptr)      { free(const_cast<void *>(ptr)); }
+#endif
 
 // MoonRay: end *****
 

@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 // Include this before any other includes!
 #include <scene_rdl2/common/platform/Platform.h>
@@ -90,7 +91,7 @@ public:
     void clear();
 
 protected:
-    static AttributeKey<SceneObjectVector> sLightsKey;
+    static RDL2_DATA_API AttributeKey<SceneObjectVector> sLightsKey;
 };
 
 const SceneObjectVector& LightSet::getLights() const { return get(sLightsKey); }

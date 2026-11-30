@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 #include "RootShader.h"
 #include <string>
@@ -29,11 +30,11 @@ class Material : public RootShader
 public:
     typedef RootShader Parent;
 
-    static AttributeKey<SceneObject *> sExtraAovsKey;
-    static AttributeKey<String> sLabel;
-    static AttributeKey<Int> sPriority;
-    static AttributeKey<Bool> sRecordReflectedCryptomatte;
-    static AttributeKey<Bool> sRecordRefractedCryptomatte;
+    static RDL2_DATA_API AttributeKey<SceneObject *> sExtraAovsKey;
+    static RDL2_DATA_API AttributeKey<String> sLabel;
+    static RDL2_DATA_API AttributeKey<Int> sPriority;
+    static RDL2_DATA_API AttributeKey<Bool> sRecordReflectedCryptomatte;
+    static RDL2_DATA_API AttributeKey<Bool> sRecordRefractedCryptomatte;
 
     Material(const SceneClass& sceneClass, const std::string& name);
     virtual ~Material();

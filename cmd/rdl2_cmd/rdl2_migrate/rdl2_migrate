@@ -195,7 +195,7 @@ class LineProcessor:
     # Matches a scene object reference in an attribute block. This should be
     # used with search instead of match, as there may be multiple references
     # per line.
-    sceneObjectRefRegex = re.compile("""
+    sceneObjectRefRegex = re.compile(r"""
         (?P<sceneClass>
             [A-Z]\w*            # a capitalized lua identifer
         )
@@ -573,7 +573,7 @@ if __name__ == "__main__":
         simple math expression), the unsimplified form will be used instead.
 
         Ex: attrModify('RectLight', 'intensity', r'(.+)', r'math.sqrt(\\1)')
-            attrModify('BaseMaterial', 'normal', r'Rgb\((.+),(.+),(.+)\)',
+            attrModify('BaseMaterial', 'normal', r'Rgb\\((.+),(.+),(.+)\\)',
                                                  r'Vec3(\\1,\\2,\\3)')
 
     attrSet(<class name>, <attr name>, <attr value>)

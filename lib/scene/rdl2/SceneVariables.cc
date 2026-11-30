@@ -1,6 +1,7 @@
 // Copyright 2023-2024 DreamWorks Animation LLC
 // SPDX-License-Identifier: Apache-2.0
 
+#include <filesystem>
 #include <scene_rdl2/common/platform/Platform.h>
 
 #include "SceneVariables.h"
@@ -1463,9 +1464,16 @@ std::string SceneVariables::getTmpDir() const
         tmpDir = util::getenv<std::string>("TMPDIR");
     }
     if (tmpDir.empty()) {
+#if defined(_WIN32)
+        // no /tmp on Windows: the user's temp directory (%TMP% / %TEMP%)
+        std::error_code ec;
+        tmpDir = std::filesystem::temp_directory_path(ec).generic_string();
+        if (ec || tmpDir.empty()) tmpDir = ".";
+#else
         tmpDir = "/tmp";
+#endif
     }
-    if (tmpDir.back() == '/') {
+    if (tmpDir.back() == '/' || tmpDir.back() == '\\') {
         tmpDir.pop_back();
     }
     return tmpDir;

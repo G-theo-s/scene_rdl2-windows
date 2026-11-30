@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 #include "AttributeKey.h"
 #include "SceneObject.h"
@@ -81,7 +82,7 @@ public:
     void clear();
 
 private:
-    static AttributeKey<SceneObjectVector> sLightFiltersKey;
+    static RDL2_DATA_API AttributeKey<SceneObjectVector> sLightFiltersKey;
 };
 
 const SceneObjectVector& LightFilterSet::getLightFilters() const { return get(sLightFiltersKey); }

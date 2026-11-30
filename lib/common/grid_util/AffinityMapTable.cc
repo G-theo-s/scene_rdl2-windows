@@ -261,7 +261,7 @@ AffinityMapTable::showAllSemaphoreInfoList()
         for (size_t id = 0; id < keyArray.size(); ++id) {
             ostr << "  key:0x" << std::hex << std::setw(wMaxKey) << keyArray[id] << std::dec
                  << " semId:" << std::setw(wMaxSemId) << semIdArray[id]
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
                  << " perm:" << str_util::intToPermissionStrMacSysVSemaphore(permissionArray[id])
 #else // !PLATFORM_APPLE
                  << " perm:" << str_util::intToPermissionStr(permissionArray[id])
@@ -608,7 +608,7 @@ AffinityMapTable::genSemaphoreInitHash(const int semId) const
     return Sha1Util::hash(ostr.str());
 }
 
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
 bool
 AffinityMapTable::lockSemaphoreBlockingWithTimeout(const float timeoutSec) const
 //
@@ -873,7 +873,7 @@ AffinityMapTable::emulateOpenCrash(const Msg& msgFunc)
 
 namespace affMapTbl_detail {
 
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
 
 // static function
 bool

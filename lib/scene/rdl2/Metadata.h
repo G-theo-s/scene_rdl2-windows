@@ -3,6 +3,7 @@
 
 
 #pragma once
+#include "DllData.h"
 
 #include "SceneClass.h"
 #include "SceneObject.h"
@@ -59,9 +60,9 @@ public:
     }
 
 private:
-    static AttributeKey<StringVector> sNameKey;
-    static AttributeKey<StringVector> sTypeKey;
-    static AttributeKey<StringVector> sValueKey;
+    static RDL2_DATA_API AttributeKey<StringVector> sNameKey;
+    static RDL2_DATA_API AttributeKey<StringVector> sTypeKey;
+    static RDL2_DATA_API AttributeKey<StringVector> sValueKey;
 
     // Classes requiring access for serialization.
     friend class AsciiWriter;

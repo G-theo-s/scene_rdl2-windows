@@ -39,7 +39,7 @@ using Mat4d = math::Mat4<math::Vec4<double>>;
 using BoolVector = std::deque<bool>;
 using IntVector = std::vector<int>;
 using UIntVector = std::vector<unsigned int>;
-using LongVector = std::vector<long>;
+using LongVector = std::vector<int64_t>;
 using FloatVector = std::vector<float>;
 using DoubleVector = std::vector<double>;
 using StringVector = std::vector<std::string>;
@@ -120,13 +120,13 @@ public:
     // 64bit long          -9,223,372,036,854,775,808 ~  9,223,372,036,854,775,807 -> 1byte ~ 10byte
     static constexpr size_t variableLengthLongMaxSize = 10;
 
-    static inline size_t variableLengthEncoding(unsigned long ul, void *out);
-    static inline size_t variableLengthDecoding(const void *in, unsigned long &ul);
-    static inline size_t variableLengthEncodingSize(unsigned long ul); // return encoded data size only
+    static inline size_t variableLengthEncoding(uint64_t ul, void *out);
+    static inline size_t variableLengthDecoding(const void *in, uint64_t &ul);
+    static inline size_t variableLengthEncodingSize(uint64_t ul); // return encoded data size only
 
-    static inline size_t variableLengthEncoding(long l, void *out);
-    static inline size_t variableLengthDecoding(const void *in, long &l);
-    static inline size_t variableLengthEncodingSize(long l); // return encoded data size only
+    static inline size_t variableLengthEncoding(int64_t l, void *out);
+    static inline size_t variableLengthDecoding(const void *in, int64_t &l);
+    static inline size_t variableLengthEncodingSize(int64_t l); // return encoded data size only
 
     static inline size_t alignedSize(const size_t byte, const size_t align);
     static inline bool isAlignedSize(const size_t byte, const size_t align);
@@ -177,8 +177,8 @@ public:
     //
     static inline unsigned int zigZagEncoding(const int i) { return (i >> 31) ^ (i << 1); }
     static inline int zigZagDecoding(const unsigned int ui) { return (ui >> 1) ^ -(ui & 1); }
-    static inline unsigned long zigZagEncoding(const long l) { return (l >> 63) ^ (l << 1); }
-    static inline long zigZagDecoding(const unsigned long ul) { return (ul >> 1) ^ -(ul & 1); }
+    static inline uint64_t zigZagEncoding(const int64_t l) { return (l >> 63) ^ (l << 1); }
+    static inline int64_t zigZagDecoding(const uint64_t ul) { return (ul >> 1) ^ -(ul & 1); }
 };
 
 // static function
@@ -278,7 +278,7 @@ ValueContainerUtil::variableLengthEncodingSize(int i)
 
 // static function
 inline size_t
-ValueContainerUtil::variableLengthEncoding(unsigned long ul, void *outPtr)
+ValueContainerUtil::variableLengthEncoding(uint64_t ul, void *outPtr)
 {
     char *out = static_cast<char *>(outPtr);
 
@@ -294,7 +294,7 @@ ValueContainerUtil::variableLengthEncoding(unsigned long ul, void *outPtr)
 
 // static function
 inline size_t
-ValueContainerUtil::variableLengthDecoding(const void *inPtr, unsigned long &ul)
+ValueContainerUtil::variableLengthDecoding(const void *inPtr, uint64_t &ul)
 {
     const char *in = static_cast<const char *>(inPtr);
 
@@ -303,7 +303,7 @@ ValueContainerUtil::variableLengthDecoding(const void *inPtr, unsigned long &ul)
     int shift = 0;
     while (1) {
         size++;
-        ul |= static_cast<unsigned long>((*in) & 0x7f) << shift;
+        ul |= static_cast<uint64_t>((*in) & 0x7f) << shift;
         if (!(*in++ & 0x80)) break;
         shift += 7;
     }
@@ -312,7 +312,7 @@ ValueContainerUtil::variableLengthDecoding(const void *inPtr, unsigned long &ul)
 
 // static function
 inline size_t
-ValueContainerUtil::variableLengthEncodingSize(unsigned long ul)
+ValueContainerUtil::variableLengthEncodingSize(uint64_t ul)
 {
     size_t size = 0;
     while (ul > 0x7f) {
@@ -324,11 +324,11 @@ ValueContainerUtil::variableLengthEncodingSize(unsigned long ul)
 
 // static function
 inline size_t
-ValueContainerUtil::variableLengthEncoding(long l, void *outPtr)
+ValueContainerUtil::variableLengthEncoding(int64_t l, void *outPtr)
 {
     char *out = static_cast<char *>(outPtr);
 
-    unsigned long ul = zigZagEncoding(l);
+    uint64_t ul = zigZagEncoding(l);
     size_t size = 0;
     while (ul > 0x7f) {
         *out++ = static_cast<char>((ul & 0x7f) | 0x80);
@@ -341,16 +341,16 @@ ValueContainerUtil::variableLengthEncoding(long l, void *outPtr)
 
 // static function
 inline size_t
-ValueContainerUtil::variableLengthDecoding(const void *inPtr, long &l)
+ValueContainerUtil::variableLengthDecoding(const void *inPtr, int64_t &l)
 {
     const char *in = static_cast<const char *>(inPtr);
 
-    unsigned long ul = 0x0;
+    uint64_t ul = 0x0;
     size_t size = 0;
     int shift = 0;
     while (1) {
         size++;
-        ul |= static_cast<unsigned long>((*in) & 0x7f) << shift;
+        ul |= static_cast<uint64_t>((*in) & 0x7f) << shift;
         if (!(*in++ & 0x80)) break;
         shift += 7;
     }
@@ -360,9 +360,9 @@ ValueContainerUtil::variableLengthDecoding(const void *inPtr, long &l)
 
 // static function
 inline size_t
-ValueContainerUtil::variableLengthEncodingSize(long l)
+ValueContainerUtil::variableLengthEncodingSize(int64_t l)
 {
-    unsigned long ul = zigZagEncoding(l);
+    uint64_t ul = zigZagEncoding(l);
     size_t size = 0;
     while (ul > 0x7f) {
         ul >>= 7;

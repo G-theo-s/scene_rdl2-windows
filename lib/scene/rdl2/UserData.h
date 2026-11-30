@@ -4,6 +4,7 @@
 /// @file UserData.h
 
 #pragma once
+#include "DllData.h"
 
 #include "AttributeKey.h"
 #include "SceneClass.h"
@@ -115,40 +116,40 @@ public:
     int getRate() const;
 
 private:
-    static AttributeKey<String> sAttrBoolKey;
-    static AttributeKey<BoolVector> sAttrBoolValues;
+    static RDL2_DATA_API AttributeKey<String> sAttrBoolKey;
+    static RDL2_DATA_API AttributeKey<BoolVector> sAttrBoolValues;
 
-    static AttributeKey<String> sAttrIntKey;
-    static AttributeKey<IntVector> sAttrIntValues;
+    static RDL2_DATA_API AttributeKey<String> sAttrIntKey;
+    static RDL2_DATA_API AttributeKey<IntVector> sAttrIntValues;
 
-    static AttributeKey<String> sAttrFloatKey;
-    static AttributeKey<FloatVector> sAttrFloatValues0;
-    static AttributeKey<FloatVector> sAttrFloatValues1;
+    static RDL2_DATA_API AttributeKey<String> sAttrFloatKey;
+    static RDL2_DATA_API AttributeKey<FloatVector> sAttrFloatValues0;
+    static RDL2_DATA_API AttributeKey<FloatVector> sAttrFloatValues1;
 
-    static AttributeKey<String> sAttrStringKey;
-    static AttributeKey<StringVector> sAttrStringValues;
+    static RDL2_DATA_API AttributeKey<String> sAttrStringKey;
+    static RDL2_DATA_API AttributeKey<StringVector> sAttrStringValues;
 
-    static AttributeKey<String> sAttrColorKey;
-    static AttributeKey<RgbVector> sAttrColorValues0;
-    static AttributeKey<RgbVector> sAttrColorValues1;
+    static RDL2_DATA_API AttributeKey<String> sAttrColorKey;
+    static RDL2_DATA_API AttributeKey<RgbVector> sAttrColorValues0;
+    static RDL2_DATA_API AttributeKey<RgbVector> sAttrColorValues1;
 
-    static AttributeKey<String> sAttrVec2fKey;
-    static AttributeKey<Vec2fVector> sAttrVec2fValues0;
-    static AttributeKey<Vec2fVector> sAttrVec2fValues1;
+    static RDL2_DATA_API AttributeKey<String> sAttrVec2fKey;
+    static RDL2_DATA_API AttributeKey<Vec2fVector> sAttrVec2fValues0;
+    static RDL2_DATA_API AttributeKey<Vec2fVector> sAttrVec2fValues1;
 
-    static AttributeKey<String> sAttrVec3fKey;
-    static AttributeKey<Vec3fVector> sAttrVec3fValues0;
-    static AttributeKey<Vec3fVector> sAttrVec3fValues1;
+    static RDL2_DATA_API AttributeKey<String> sAttrVec3fKey;
+    static RDL2_DATA_API AttributeKey<Vec3fVector> sAttrVec3fValues0;
+    static RDL2_DATA_API AttributeKey<Vec3fVector> sAttrVec3fValues1;
 
-    static AttributeKey<String> sAttrMat3fKey;
-    static AttributeKey<Mat3fVector> sAttrMat3fValues0;
-    static AttributeKey<Mat3fVector> sAttrMat3fValues1;
+    static RDL2_DATA_API AttributeKey<String> sAttrMat3fKey;
+    static RDL2_DATA_API AttributeKey<Mat3fVector> sAttrMat3fValues0;
+    static RDL2_DATA_API AttributeKey<Mat3fVector> sAttrMat3fValues1;
 
-    static AttributeKey<String> sAttrMat4fKey;
-    static AttributeKey<Mat4fVector> sAttrMat4fValues0;
-    static AttributeKey<Mat4fVector> sAttrMat4fValues1;
+    static RDL2_DATA_API AttributeKey<String> sAttrMat4fKey;
+    static RDL2_DATA_API AttributeKey<Mat4fVector> sAttrMat4fValues0;
+    static RDL2_DATA_API AttributeKey<Mat4fVector> sAttrMat4fValues1;
 
-    static AttributeKey<Int> sAttrRateKey;
+    static RDL2_DATA_API AttributeKey<Int> sAttrRateKey;
 };
 
 template<>
