@@ -6,7 +6,13 @@ set(component pdevunit)
 set(installIncludeDir ${PACKAGE_NAME}/pdevunit)
 set(exportGroup ${PROJECT_NAME}Targets)
 
-add_library(${component} SHARED "")
+if(WIN32)
+    # CppUnit is a static library on Windows: a pdevunit DLL would hold its own copy of the test registry,
+    # apart from the one each test program registers its tests in, and run no test
+    add_library(${component} STATIC "")
+else()
+    add_library(${component} SHARED "")
+endif()
 add_library(${PROJECT_NAME}::${component} ALIAS ${component})
 
 target_sources(${component} PRIVATE pdevunit.cc)

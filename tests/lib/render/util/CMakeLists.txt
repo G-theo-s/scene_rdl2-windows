@@ -23,9 +23,13 @@ target_sources(${target}
         ${PlatformSpecificSources}
 )
 
+if(NOT WIN32) # Windows threads need no library
+    set(PlatformSpecificLibs pthread)
+endif()
+
 target_link_libraries(${target}
     PRIVATE
-        pthread
+        ${PlatformSpecificLibs}
         SceneRdl2::common_platform
         SceneRdl2::pdevunit
         SceneRdl2::render_util

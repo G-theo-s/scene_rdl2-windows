@@ -27,6 +27,7 @@
 
 #include <scene_rdl2/common/platform/Platform.h>
 #include <scene_rdl2/common/except/exceptions.h>
+#include <scene_rdl2/render/util/Files.h>
 #include <scene_rdl2/render/util/Strings.h>
 #include <scene_rdl2/render/logging/logging.h>
 
@@ -790,11 +791,7 @@ SceneContext::loadAllSceneClasses()
     std::string remaining(getDsoPath());
     while (!remaining.empty()) {
         // Grab the next path entry.
-#if defined(_WIN32)
-        std::size_t colonPos = remaining.find_first_of(';'); // DsoFinder joins with ';' on Windows (C:\...)
-#else
-        std::size_t colonPos = remaining.find_first_of(':');
-#endif
+        std::size_t colonPos = util::findSearchPathSeparator(remaining);
         std::string directory = remaining.substr(0, colonPos);
         std::filesystem::path p(directory);
         if (std::filesystem::exists(p)) {

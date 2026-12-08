@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <iostream>
+#include <limits>
 
 #ifdef __APPLE__
 #include <arm_neon.h>
@@ -302,6 +303,9 @@ ShmFb::getShmMaxByte()
         return 0;               // error
     }
     return static_cast<size_t>(shmMaxByte);
+#elif defined(_WIN32)
+    // Windows file mappings have no fixed size limit: they are bounded by the memory available
+    return std::numeric_limits<size_t>::max();
 #else // else __APPLE__
     const std::string shmMaxPath = "/proc/sys/kernel/shmmax";
     std::ifstream shmMaxFile(shmMaxPath);

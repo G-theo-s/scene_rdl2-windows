@@ -115,9 +115,14 @@ Dso::Dso(const std::string& className, const std::string& searchPath, bool proxy
 
 Dso::~Dso()
 {
+#if defined(_WIN32)
+    // DSOs stay loaded on Windows: an exception a DSO threw (from declare or create) can still be in
+    // flight when its Dso is destroyed, and that exception's destructor is code in the DSO's DLL.
+#else
     if (mHandle) {
         dlclose(mHandle);
     }
+#endif
 }
 
 ClassDeclareFunc

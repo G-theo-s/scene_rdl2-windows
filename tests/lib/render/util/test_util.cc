@@ -917,6 +917,8 @@ void TestCommonUtil::testGUID()
 {
     TIME_START;
 
+    using scene_rdl2::util::GUID; // not the GUID struct of the Windows headers
+
     const GUID g0 = GUID::littleEndian(0x78, 0x56, 0x34, 0x12, 0x34, 0x12, 0x78, 0x56, 0x12, 0x34, 0x56, 0x78, 0x12, 0x34, 0x56, 0x78);
     CPPUNIT_ASSERT(g0.asString() == "12345678-1234-5678-1234-567812345678");
 

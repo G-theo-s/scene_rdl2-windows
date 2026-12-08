@@ -10,6 +10,7 @@
 #include <scene_rdl2/common/except/exceptions.h>
 
 #include <algorithm>
+#include <cctype>
 #include <cerrno>
 #include <cstdlib>
 #include <cstring>
@@ -141,11 +142,7 @@ findFile(const std::string& name, const std::string& searchPath)
     std::string remaining = searchPath;
     while (!remaining.empty()) {
         // Grab the next path entry.
-#if defined(_WIN32)
-        std::size_t colonPos = remaining.find_first_of(';'); // path lists use ';' on Windows (C:\...)
-#else
-        std::size_t colonPos = remaining.find_first_of(':');
-#endif
+        std::size_t colonPos = findSearchPathSeparator(remaining);
         std::string directory = remaining.substr(0, colonPos);
 
         // Concatenate it with the filename and check for existence.
@@ -165,6 +162,20 @@ findFile(const std::string& name, const std::string& searchPath)
 
     // We exhausted every path entry in the search path and didn't find it.
     return std::string();
+}
+
+std::size_t
+findSearchPathSeparator(const std::string& searchPath)
+{
+#if defined(_WIN32)
+    // A letter and a colon followed by a slash, or nothing, is a drive.
+    const bool drive = searchPath.size() >= 2 && std::isalpha(static_cast<unsigned char>(searchPath[0])) &&
+                       searchPath[1] == ':' &&
+                       (searchPath.size() == 2 || searchPath[2] == '/' || searchPath[2] == '\\');
+    return searchPath.find_first_of(";:", drive ? 2 : 0);
+#else
+    return searchPath.find_first_of(':');
+#endif
 }
 
 void

@@ -77,6 +77,21 @@ make_test_dso(ThrowDuringConstruct)
 make_test_dso(ThrowDuringDeclare)
 make_test_dso(UpdateTracker)
 
+# The LibLaden DSOs use a symbol nothing defines, so that loading one fails (the proxy must be enough).
+# A Windows DLL cannot leave a symbol undefined: they import it from ImaginaryLib.dll instead, built
+# where no DSO search looks, so that loading one fails the same way.
+if(WIN32)
+    add_library(ImaginaryLib SHARED ImaginaryLib.cc)
+    set_target_properties(ImaginaryLib PROPERTIES
+        WINDOWS_EXPORT_ALL_SYMBOLS ON
+        RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/not_loadable)
+    foreach(name LibLadenCamera LibLadenDisplayFilter LibLadenDwaBaseLayerable LibLadenEnvMap
+                 LibLadenGeometry LibLadenLightFilter LibLadenLight LibLadenMap LibLadenMaterial
+                 LibLadenNormalMap)
+        target_link_libraries(${name} PRIVATE ImaginaryLib)
+    endforeach()
+endif()
+
 add_test(NAME ${target} COMMAND ${target})
 set_tests_properties(${target} PROPERTIES
     LABELS "unit"

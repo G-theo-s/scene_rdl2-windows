@@ -93,8 +93,11 @@ endif()
 # Suppress prefix "lib" because Python does not allow this prefix
 set_target_properties(${component} PROPERTIES PREFIX "")
 if(WIN32)
-    # a Python extension module is a .pyd on Windows
-    set_target_properties(${component} PROPERTIES SUFFIX ".pyd")
+    # a Python extension module is a .pyd on Windows; it is built next to the package's __init__.py, as
+    # on Linux, so the package can be imported from the build directory
+    set_target_properties(${component} PROPERTIES
+        SUFFIX ".pyd"
+        RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 endif()
 
 # Set standard compile/link options

@@ -233,8 +233,10 @@ TestCpuSocketUtil::testSetupCpuInfo()
 {
     TIME_START;
 
-#ifdef PLATFORM_APPLE
-    const int totalSockets = 1; // All the Apple Silicon Macs only have a single socket 
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
+    // All the Apple Silicon Macs only have a single socket; on Windows CpuSocketUtil reports one
+    // socket of hardware_concurrency() cores, as on macOS (there is no /proc/cpuinfo)
+    const int totalSockets = 1;
     const int totalCores = std::thread::hardware_concurrency();
 #else // !PLATFORM_APPLE
     const int totalSockets = runCommand("grep physical.id /proc/cpuinfo | sort -u | wc -l");
@@ -242,7 +244,7 @@ TestCpuSocketUtil::testSetupCpuInfo()
 #endif // end of !PLATFORM_APPLE
 
     std::vector<int> totalCoresOnEachSocket(totalSockets);
-#ifdef PLATFORM_APPLE
+#if defined(PLATFORM_APPLE) || defined(PLATFORM_WINDOWS)
     totalCoresOnEachSocket[0] = totalCores;
 #else // !PLATFORM_APPLE
     for (int socketId = 0; socketId < totalSockets; ++socketId) {

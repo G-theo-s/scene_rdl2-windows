@@ -101,6 +101,13 @@ bool writeTest(const std::string& filePath, bool createDirectories);
 std::string findFile(const std::string& name, const std::string& searchPath);
 
 /**
+ * Returns the position of the separator that ends the first entry of a search
+ * path, or std::string::npos if there is only one entry. The separator is ':'.
+ * On Windows ';' separates too, and the colon of a drive ("C:/...") does not.
+ */
+std::size_t findSearchPathSeparator(const std::string& searchPath);
+
+/**
  * Copies the file with the given source path to the given destination path.
  * The file copy is done entirely within the kernel, so it's more efficient
  * than copying the file through userspace buffers.
